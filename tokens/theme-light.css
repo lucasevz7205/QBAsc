@@ -1,0 +1,106 @@
+/* Quebrando a Banca — tema claro ("Dia").
+   Entra com data-qb-theme="light" em um elemento raiz (html, body ou o contêiner do app). A escolha é do
+   estudante: o padrão continua sendo o escuro e nada aqui segue prefers-color-scheme.
+
+   Ideia: a mesma cidadela, de dia. Papel marfim no lugar do navy, tinta navy no lugar do marfim, e o ouro
+   vira bronze escuro para ter contraste de texto sobre papel. Todos os pares de texto abaixo passam de 4,5:1
+   (WCAG AA) sobre canvas, surface, surface-hover e surface-sunken; os valores medidos estão ao lado.
+   A arte da marca (wordmark, cabeçalho com a espada, boas-vindas) só existe para fundo escuro: esses trechos
+   usam a classe .qb-ink e continuam em navy, como uma faixa de céu noturno. */
+[data-qb-theme="light"]{
+  color-scheme:light;
+
+  /* Papel: três degraus de um mesmo marfim, sem matiz novo */
+  --canvas:#F4EEE1;
+  --surface:#FCF9F1;
+  --surface-hover:#F1E9D8;
+  --surface-pressed:#E9DFCA;
+  --surface-task-hover:#F7F1E4;
+  --surface-sunken:#EBE2CF;
+  --surface-deep:var(--qb-obsidian);         /* placas de emblema continuam escuras: a arte pede */
+  --surface-glass:rgba(244,238,225,.8);
+  --surface-paper:#FFFDF8;
+  --header-top:#FFFDF8;
+  --nav-top:#FFFDF8;
+
+  /* Tinta */
+  --text-primary:#0A1E34;                    /* 14,6:1 no canvas · 16,0:1 em surface */
+  --text-secondary:#2B3F57;                  /* 9,3:1 · 10,2:1 */
+  --text-muted:#5A6472;                      /* 5,2:1 · 5,7:1 · 4,7:1 em sunken */
+  --text-accent:#7A5320;                     /* bronze escuro · 5,9:1 · 6,5:1 */
+  --text-on-paper:#0A1E34;
+  --text-on-accent:#FFF8E8;                  /* 6,4:1 sobre --accent */
+  --text-on-crimson:#FFF8E8;                 /* 6,3:1 sobre crimson */
+
+  --border:rgba(143,116,80,.42);
+  --border-strong:#8F7450;                   /* 3,8:1 no canvas: serve para contorno de controle */
+  --border-accent:#9C7A45;
+  --divider:rgba(143,116,80,.24);
+
+  --accent:#7A5320;
+  --accent-hover:#8A6128;
+  --accent-pressed:#68461A;
+  --accent-hero:#9A5200;                     /* âmbar de progresso e realce · 5,1:1 · 5,6:1 */
+  --accent-line:#9C7A45;
+  --alert:var(--qb-crimson);
+  --focus:#8A4B00;                           /* 5,9:1 no canvas */
+  --info:#2F5480;                            /* 6,7:1 */
+
+  --shadow-ink:rgba(74,52,20,.09);           /* sombra quente e baixa; o alfa já vem na tinta */
+  --scrim-ink:#0A1E34;
+
+  --state-correct:#1C7355;                   /* pátina escura · 5,0:1 · 5,5:1 */
+  --state-correct-bg:rgba(28,115,85,.1);
+  --state-incorrect:#B03F26;                 /* brasa escura, ainda distinta do vermelho da marca · 5,1:1 */
+  --state-incorrect-bg:rgba(176,63,38,.09);
+  --state-progress:#9A5200;
+  --state-progress-track:rgba(143,116,80,.2);
+  --state-no-evidence:#686155;               /* 5,3:1 */
+  --state-no-evidence-bg:rgba(104,97,85,.1);
+  --state-attention:#9A5200;
+  --state-attention-bg:rgba(154,82,0,.09);
+
+  /* Efeitos */
+  --shadow-sm:0 1px 2px rgba(74,52,20,.07);
+  --shadow-card:0 1px 0 rgba(255,255,255,.7) inset,0 1px 2px rgba(74,52,20,.05),0 10px 28px -16px rgba(74,52,20,.16);
+  --shadow-raised:0 1px 0 rgba(255,255,255,.8) inset,0 2px 4px rgba(74,52,20,.05),0 18px 44px -20px rgba(74,52,20,.22);
+  --shadow-drawer:-24px 0 64px -24px rgba(10,30,52,.28);
+  --glow-gold:0 0 0 1px rgba(122,83,32,.7),0 0 0 4px rgba(154,82,0,.12); /* @kind shadow */
+  --ring-focus:0 0 0 2px var(--canvas),0 0 0 4px var(--focus); /* @kind shadow */
+
+  --border-hairline:1px solid rgba(143,116,80,.42); /* @kind other */
+  --border-ornament:1px solid rgba(122,83,32,.55); /* @kind other */
+
+  --gradient-gold-rule:linear-gradient(90deg,rgba(156,122,69,0) 0%,#9C7A45 20%,#9C7A45 80%,rgba(156,122,69,0) 100%); /* @kind color */
+  --gradient-scene-protect:linear-gradient(90deg,rgba(244,238,225,.96) 0%,rgba(244,238,225,.86) 38%,rgba(244,238,225,.3) 70%,rgba(244,238,225,0) 100%); /* @kind color */
+  --gradient-scene-bottom:linear-gradient(180deg,rgba(244,238,225,0) 0%,rgba(244,238,225,.7) 60%,#F4EEE1 100%); /* @kind color */
+  --gradient-backdrop-veil:linear-gradient(180deg,rgba(244,238,225,.66) 0%,rgba(244,238,225,.93) 260px,rgba(244,238,225,.97) 100%); /* @kind color */ /* de dia a cena tem mais contraste: o véu é mais fechado */
+  --gradient-panel:linear-gradient(180deg,rgba(255,253,248,.9) 0%,rgba(252,249,241,0) 100%); /* @kind color */
+
+  /* Dados: faixas de acerto, status e séries */
+  --heat-1-bg:#B03F26; --heat-1-fg:#FFFFFF; --heat-1-border:#B03F26;                       /* < 60% · 5,9:1 */
+  --heat-2-bg:rgba(176,63,38,.14); --heat-2-fg:#0A1E34; --heat-2-border:#B03F26;           /* 60–<75% */
+  --heat-3-bg:rgba(154,82,0,.14); --heat-3-fg:#0A1E34; --heat-3-border:#9C7A45;            /* 75–<85% */
+  --heat-4-bg:rgba(28,115,85,.14); --heat-4-fg:#0A1E34; --heat-4-border:#1C7355;           /* 85–<90% */
+  --heat-5-bg:#1C7355; --heat-5-fg:#FFFFFF; --heat-5-border:#1C7355;                       /* ≥ 90% · 5,8:1 */
+  --heat-none-bg:#EBE2CF; --heat-none-fg:#5A6472; --heat-none-border:rgba(104,97,85,.45);  /* sem respostas */
+
+  --status-not-started:#686155;
+  --status-studying:#9A5200;
+  --status-reviewing:#2F5480;
+  --status-mastered:#1C7355;
+
+  --viz-1:#9A5200; --viz-2:#2F5480; --viz-3:#1C7355; --viz-4:#B03F26;
+  --viz-grid:rgba(143,116,80,.22); /* @kind color */
+  --viz-area:rgba(154,82,0,.1); /* @kind color */
+}
+
+/* Quem recebe o tema também recebe a tinta e o papel, para o texto herdado acompanhar. */
+[data-qb-theme],.qb-ink{color:var(--text-primary)}
+[data-qb-theme="light"]{background-color:var(--canvas)}
+html[data-qb-theme="light"] body,[data-qb-theme="light"] body{background:var(--canvas);color:var(--text-primary)}
+
+/* De dia, a cena é a da cidadela ao sol. Dentro de .qb-ink a noite continua. */
+[data-qb-theme="light"] .qb-scene-night:not(.qb-ink .qb-scene-night){background-image:url('../assets/scenes/ascension-day.jpg')}
+
+[data-qb-theme="light"] ::selection{background:rgba(154,82,0,.22)}

@@ -6,7 +6,7 @@ function SessionSummary({ answers, go }) {
   const right = qs.filter(q => answers[q.id] && answers[q.id].answer === q.key).length;
   return (
     <Panel variant="ornate" style={{ display: 'flex', flexDirection: 'column', gap: 18 }} padding={32}>
-      <span className="qb-overline" style={{ color: 'var(--qb-gold)' }}>Sessão concluída</span>
+      <span className="qb-overline" style={{ color: 'var(--text-accent)' }}>Sessão concluída</span>
       <h1 style={{ font: 'var(--type-h1)' }}>{right} de {qs.length} acertos</h1>
       <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 8 }}>
         {qs.map(q => { const a = answers[q.id]; const ok = a && a.answer === q.key; return (
@@ -54,7 +54,7 @@ function QuestionSession({ session, setSession, elapsed, paused, onTogglePause, 
       {!focus && (
         <BrandHeader variant="compact" floating={false} onExit={() => go('dashboard')}>
           <span className="qb-overline">Sessão de questões</span>
-          <span style={{ font: '400 16px/1.2 var(--font-heading)', color: 'var(--text-primary)' }}>Processo legislativo</span>
+          <span style={{ font: '500 16px/1.2 var(--font-heading)', color: 'var(--text-primary)' }}>Processo legislativo</span>
         </BrandHeader>
       )}
       <StudySessionHeader subject="Direito Constitucional" topic="Processo legislativo — emendas e medidas provisórias" current={Math.min(idx + 1, qs.length)} total={qs.length} elapsed={elapsed} paused={paused} onTogglePause={onTogglePause} focusMode={focus} onToggleFocus={() => patch({ focus: !focus })} onBack={() => go('dashboard')} />

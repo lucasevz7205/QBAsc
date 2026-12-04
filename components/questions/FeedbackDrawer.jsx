@@ -7,7 +7,7 @@ import { Button } from '../core/Button.jsx';
 function Section({ title, icon, children }) {
   return (
     <section style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-      <h3 style={{ display: 'flex', alignItems: 'center', gap: 8, font: '600 12px/1.2 var(--font-body)', letterSpacing: '.14em', textTransform: 'uppercase', color: 'var(--qb-gold)' }}><Icon name={icon} size={16} />{title}</h3>
+      <h3 style={{ display: 'flex', alignItems: 'center', gap: 8, font: '600 12px/1.2 var(--font-body)', letterSpacing: '.14em', textTransform: 'uppercase', color: 'var(--text-accent)' }}><Icon name={icon} size={16} />{title}</h3>
       {children}
     </section>
   );
@@ -20,15 +20,15 @@ export function FeedbackDrawer({ open = true, mode = 'drawer', onClose, result, 
   const body = (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 24, padding: 24, overflowY: 'auto', flex: 1 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-        <span style={{ width: 56, height: 56, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid var(--qb-gold)', font: '600 26px/1 var(--font-display)', color: 'var(--qb-gold)', flexShrink: 0 }} aria-hidden="true">{answerKey}</span>
+        <span style={{ width: 56, height: 56, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid var(--border-accent)', font: '600 26px/1 var(--font-display)', color: 'var(--text-accent)', flexShrink: 0 }} aria-hidden="true">{answerKey}</span>
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 6 }}>
-          <span style={{ font: '400 22px/1.2 var(--font-heading)', color: 'var(--text-primary)' }}>Gabarito: {answerKey === 'C' ? 'Certo' : 'Errado'}</span>
+          <span style={{ font: '500 22px/1.2 var(--font-heading)', color: 'var(--text-primary)' }}>Gabarito: {answerKey === 'C' ? 'Certo' : 'Errado'}</span>
           {result && <Badge tone={result}>{result === 'correct' ? 'Você acertou' : 'Você errou'}</Badge>}
         </div>
       </div>
       {explanation && (
         <Section title="Fundamento" icon="scale">
-          <p style={{ font: '400 16px/1.65 var(--font-body)', color: 'var(--text-secondary)' }}>{explanation}</p>
+          <p style={{ font: '400 16px/var(--lh-reading) var(--font-reading)', color: 'var(--text-secondary)' }}>{explanation}</p>
           {legalBasis && <span style={{ font: '500 13px/1.4 var(--font-mono)', color: 'var(--text-muted)' }}>{legalBasis}</span>}
         </Section>
       )}
@@ -58,8 +58,8 @@ export function FeedbackDrawer({ open = true, mode = 'drawer', onClose, result, 
   if (mode === 'inline') return <div className="qb-panel" style={{ display: 'flex', flexDirection: 'column', ...style }}>{body}</div>;
   return (
     <div style={{ position: 'absolute', inset: 0, zIndex: 'var(--z-drawer)', display: 'flex', justifyContent: 'flex-end', ...style }}>
-      <div onClick={onClose} aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'rgba(8,10,15,.55)' }} />
-      <aside role="dialog" aria-label="Correção da questão" style={{ position: 'relative', width: 'min(460px,100%)', height: '100%', display: 'flex', flexDirection: 'column', background: 'var(--surface)', borderLeft: '1px solid rgba(208,179,134,.45)', boxShadow: 'var(--shadow-drawer)', animation: 'qb-rise var(--dur-slow) var(--ease-enter)' }}>
+      <div onClick={onClose} aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'color-mix(in srgb,var(--scrim-ink) 55%,transparent)' }} />
+      <aside role="dialog" aria-label="Correção da questão" style={{ position: 'relative', width: 'min(460px,100%)', height: '100%', display: 'flex', flexDirection: 'column', background: 'var(--surface)', borderLeft: '1px solid color-mix(in srgb,var(--accent-line) 45%,transparent)', boxShadow: 'var(--shadow-drawer)', animation: 'qb-rise var(--dur-slow) var(--ease-enter)' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 12px 12px 24px', borderBottom: '1px solid var(--divider)' }}>
           <span className="qb-overline">Correção</span>
           {onClose && <IconButton icon="x" label="Fechar correção" onClick={onClose} />}

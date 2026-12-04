@@ -20,7 +20,7 @@ function FlashcardSession({ cards, setCards, elapsed, paused, onTogglePause, go 
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       <BrandHeader variant="compact" floating={false} onExit={() => go('dashboard')}>
         <span className="qb-overline">Revisão espaçada</span>
-        <span style={{ font: '400 16px/1.2 var(--font-heading)', color: 'var(--text-primary)' }}>Processo legislativo</span>
+        <span style={{ font: '500 16px/1.2 var(--font-heading)', color: 'var(--text-primary)' }}>Processo legislativo</span>
       </BrandHeader>
       <StudySessionHeader subject="Flashcards · Direito Constitucional" topic="Processo legislativo" unit="Cartão" current={Math.min(idx + 1, D.flashcards.length)} total={D.flashcards.length} elapsed={elapsed} paused={paused} onTogglePause={onTogglePause} onBack={() => go('dashboard')} />
       <main style={{ width: '100%', maxWidth: 720, margin: '0 auto', padding: '40px 16px', display: 'flex', flexDirection: 'column', gap: 16 }}>
@@ -28,7 +28,7 @@ function FlashcardSession({ cards, setCards, elapsed, paused, onTogglePause, go 
           <Panel variant="ornate" padding={32} style={{ display: 'flex', gap: 28, alignItems: 'center', flexWrap: 'wrap' }}>
             <AchievementEmblem variant="sabio" state="in-progress" progress={0.62} size={110} rule="Rumo a 200 flashcards revisados" />
             <div style={{ flex: 1, minWidth: 240, display: 'flex', flexDirection: 'column', gap: 12 }}>
-              <span className="qb-overline" style={{ color: 'var(--qb-gold)' }}>Revisão concluída</span>
+              <span className="qb-overline" style={{ color: 'var(--text-accent)' }}>Revisão concluída</span>
               <h1 style={{ font: 'var(--type-h1)' }}>{ratings.length} cartões revisados</h1>
               <p style={{ font: 'var(--type-body)', color: 'var(--text-secondary)' }}>{ratings.filter(r => r === 'errei').length} marcados como “Errei” voltam ainda nesta sessão. Os intervalos são ilustrativos nesta demonstração.</p>
               <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 4 }}>

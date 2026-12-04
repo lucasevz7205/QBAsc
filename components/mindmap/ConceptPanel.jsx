@@ -4,14 +4,14 @@ import { IconButton } from '../core/IconButton.jsx';
 import { Badge } from '../core/Badge.jsx';
 import { Button } from '../core/Button.jsx';
 
-const H = ({ children }) => <h3 className="qb-overline" style={{ color: 'var(--qb-gold)' }}>{children}</h3>;
+const H = ({ children }) => <h3 className="qb-overline" style={{ color: 'var(--text-accent)' }}>{children}</h3>;
 
 export function ConceptPanel({ title, path = [], mastery, summary, example, connections = [], sources = [], onNavigate, onReview, reviewCount, returnTo, onReturn, onClose, style }) {
   const tone = mastery && mastery.state;
   return (
     <aside className="qb-panel" aria-label={`Conceito: ${title}`} style={{ display: 'flex', flexDirection: 'column', padding: 0, overflow: 'hidden', ...style }}>
       {returnTo && (
-        <button onClick={onReturn} className="qb-navlink" style={{ height: 44, borderRadius: 0, justifyContent: 'flex-start', padding: '0 20px', borderBottom: '1px solid var(--divider)', background: 'rgba(242,199,110,.06)', color: 'var(--qb-gold-bright)', width: '100%' }}>
+        <button onClick={onReturn} className="qb-navlink" style={{ height: 44, borderRadius: 0, justifyContent: 'flex-start', padding: '0 20px', borderBottom: '1px solid var(--divider)', background: 'color-mix(in srgb,var(--accent-hero) 6%,transparent)', color: 'var(--accent-hero)', width: '100%' }}>
           <Icon name="corner-up-left" size={16} />Voltar à {returnTo}
         </button>
       )}
@@ -23,10 +23,10 @@ export function ConceptPanel({ title, path = [], mastery, summary, example, conn
             </div>
             {onClose && <IconButton icon="x" label="Fechar painel" size="sm" onClick={onClose} />}
           </div>
-          <h2 style={{ font: '400 26px/1.2 var(--font-heading)', color: 'var(--text-primary)' }}>{title}</h2>
+          <h2 style={{ font: '500 26px/1.2 var(--font-heading)', color: 'var(--text-primary)' }}>{title}</h2>
           {mastery && <div><Badge tone={tone === 'progress' ? 'attention' : tone}>{mastery.text}</Badge></div>}
         </header>
-        {summary && <section style={{ display: 'flex', flexDirection: 'column', gap: 8 }}><H>Resumo</H><p style={{ font: '400 16px/1.65 var(--font-body)', color: 'var(--text-secondary)', maxWidth: 'var(--measure)' }}>{summary}</p></section>}
+        {summary && <section style={{ display: 'flex', flexDirection: 'column', gap: 8 }}><H>Resumo</H><p style={{ font: '400 16px/var(--lh-reading) var(--font-reading)', color: 'var(--text-secondary)', maxWidth: 'var(--measure)' }}>{summary}</p></section>}
         {example && <section style={{ display: 'flex', flexDirection: 'column', gap: 8 }}><H>Exemplo</H><div style={{ padding: '14px 16px', borderRadius: 12, background: 'var(--surface-sunken)', font: '400 15px/1.6 var(--font-body)', color: 'var(--text-secondary)' }}>{example}</div></section>}
         {connections.length > 0 && (
           <section style={{ display: 'flex', flexDirection: 'column', gap: 8 }}><H>Conexões</H>
