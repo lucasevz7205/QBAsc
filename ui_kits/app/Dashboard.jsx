@@ -4,7 +4,7 @@ const { HeroAscension, RadialNavigation, Panel, ProgressBar, AchievementEmblem, 
 function PlanItem({ icon, title, meta, done, onClick }) {
   return (
     <button onClick={onClick} className="qb-radial__row" style={{ background: 'transparent', minHeight: 60 }}>
-      <span style={{ width: 36, height: 36, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', border: `1px solid ${done ? 'var(--state-correct)' : 'rgba(208,179,134,.55)'}`, color: done ? 'var(--state-correct)' : 'var(--qb-gold)', flexShrink: 0 }}>
+      <span style={{ width: 36, height: 36, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', border: `1px solid ${done ? 'var(--state-correct)' : 'color-mix(in srgb,var(--accent-line) 55%,transparent)'}`, color: done ? 'var(--state-correct)' : 'var(--text-accent)', flexShrink: 0 }}>
         <Icon name={done ? 'check' : icon} size={18} />
       </span>
       <span style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 2 }}>
@@ -55,7 +55,7 @@ function Dashboard({ go, progress }) {
             <span style={{ font: 'var(--type-caption)', color: 'var(--text-muted)' }}>Percentual de acertos nos últimos 30 dias.</span>
           </Panel>
           <Panel variant="ornate" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-            <h2 style={{ font: '600 15px/1.2 var(--font-display)', letterSpacing: '.12em', color: 'var(--qb-gold)' }}>MARCOS DA ASCENSÃO</h2>
+            <h2 style={{ font: '600 15px/1.2 var(--font-display)', letterSpacing: '.12em', color: 'var(--text-accent)' }}>MARCOS DA ASCENSÃO</h2>
             <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
               <AchievementEmblem variant="soldado" state="earned" size={80} rule="7 dias seguidos" style={{ width: 110 }} />
               <AchievementEmblem variant="sabio" state="in-progress" progress={0.6} size={80} rule="200 flashcards" style={{ width: 110 }} />

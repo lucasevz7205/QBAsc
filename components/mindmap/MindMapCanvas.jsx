@@ -99,7 +99,7 @@ export function MindMapCanvas({ nodes = [], selectedId, onSelect, defaultExpande
   }
 
   return (
-    <div ref={wrapRef} className="qb-panel qb-panel--sunken" style={{ position: 'relative', height, overflow: 'hidden', padding: 0, touchAction: 'none', cursor: drag.current ? 'grabbing' : 'grab', backgroundImage: 'radial-gradient(circle at 50% 50%,rgba(30,65,102,.55) 0%,rgba(16,28,45,0) 65%),radial-gradient(rgba(165,138,103,.14) 1px,transparent 1px)', backgroundSize: '100% 100%,28px 28px', ...style }}
+    <div ref={wrapRef} className="qb-panel qb-panel--sunken" style={{ position: 'relative', height, overflow: 'hidden', padding: 0, touchAction: 'none', cursor: drag.current ? 'grabbing' : 'grab', backgroundImage: 'radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--surface-hover) 55%,transparent) 0%,color-mix(in srgb,var(--surface-sunken) 0%,transparent) 65%),radial-gradient(color-mix(in srgb,var(--border-strong) 14%,transparent) 1px,transparent 1px)', backgroundSize: '100% 100%,28px 28px', ...style }}
       onPointerDown={e => { if (e.target.closest('button')) return; drag.current = { x: e.clientX - pan.x, y: e.clientY - pan.y }; e.currentTarget.setPointerCapture(e.pointerId); }}
       onPointerMove={e => { if (drag.current) setPan({ x: e.clientX - drag.current.x, y: e.clientY - drag.current.y }); }}
       onPointerUp={() => { drag.current = null; }}>
@@ -118,7 +118,7 @@ export function MindMapCanvas({ nodes = [], selectedId, onSelect, defaultExpande
           {visible.filter(n => n.parent && pos[n.parent]).map(n => {
             const a = pos[n.parent], b = pos[n.id], on = pathSet.has(n.id) && pathSet.has(n.parent);
             const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
-            return <path key={n.id} d={`M${a.x},${a.y} Q${mx * 1.05},${my * 0.95} ${b.x},${b.y}`} fill="none" stroke={on ? 'var(--qb-gold-bright)' : 'rgba(165,138,103,.45)'} strokeWidth={on ? 2 : 1.25} opacity={related(n.id) ? 1 : 0.35} />;
+            return <path key={n.id} d={`M${a.x},${a.y} Q${mx * 1.05},${my * 0.95} ${b.x},${b.y}`} fill="none" stroke={on ? 'var(--accent-hero)' : 'color-mix(in srgb,var(--border-strong) 45%,transparent)'} strokeWidth={on ? 2 : 1.25} opacity={related(n.id) ? 1 : 0.35} />;
           })}
         </svg>
         {visible.map(n => {
@@ -128,7 +128,7 @@ export function MindMapCanvas({ nodes = [], selectedId, onSelect, defaultExpande
             <button key={n.id} className={cls} aria-selected={n.id === selectedId} aria-expanded={tree.kids[n.id].length ? expanded.has(n.id) : undefined} style={{ left: p.x, top: p.y, width: 'max-content' }} onClick={() => click(n)}>
               {m && <Icon name={m[0]} size={15} color={m[1]} label={m[2]} />}
               <span style={{ whiteSpace: n.label.length > 24 ? 'normal' : 'nowrap' }}>{n.label}</span>
-              {hidden > 0 && <span style={{ font: '500 11px/1 var(--font-mono)', color: 'var(--qb-gold)', padding: '3px 6px', borderRadius: 6, background: 'rgba(208,179,134,.12)' }}>+{hidden}</span>}
+              {hidden > 0 && <span style={{ font: '500 12px/1 var(--font-mono)', color: 'var(--text-accent)', padding: '3px 6px', borderRadius: 6, background: 'color-mix(in srgb,var(--accent-line) 12%,transparent)' }}>+{hidden}</span>}
             </button>
           );
         })}

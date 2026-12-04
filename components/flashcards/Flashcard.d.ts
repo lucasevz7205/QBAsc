@@ -1,5 +1,5 @@
 /**
- * Spaced-repetition card: front (Georgia prompt) → flip → verso with origin link, then 4-step self-rating with next-review intervals.
+ * Spaced-repetition card: front (Literata prompt) → flip → verso with origin link, then 4-step self-rating with next-review intervals.
  * @startingPoint section="Flashcards" subtitle="Flip card with self-rating and concept origin" viewport="700x500"
  */
 export interface FlashcardProps {

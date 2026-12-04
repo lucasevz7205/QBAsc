@@ -6,8 +6,8 @@ function Bubble({ m, onRef }) {
   const tutor = m.role === 'tutor';
   return (
     <div style={{ display: 'flex', gap: 10, justifyContent: tutor ? 'flex-start' : 'flex-end' }}>
-      {tutor && <span aria-hidden="true" style={{ width: 32, height: 32, borderRadius: '50%', flexShrink: 0, border: '1px solid rgba(208,179,134,.6)', background: 'var(--qb-navy-deep)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><span className="qb-img qb-mark-q-sword" style={{ width: 20, height: 22, backgroundSize: 'contain' }} /></span>}
-      <div style={{ maxWidth: '78%', display: 'flex', flexDirection: 'column', gap: 8, padding: '12px 14px', borderRadius: tutor ? '4px 14px 14px 14px' : '14px 4px 14px 14px', background: tutor ? 'var(--surface)' : 'var(--qb-navy-hover)', border: tutor ? 'var(--border-hairline)' : '1px solid rgba(208,179,134,.5)', font: '400 15px/1.6 var(--font-body)', color: 'var(--text-primary)' }}>
+      {tutor && <span aria-hidden="true" style={{ width: 32, height: 32, borderRadius: '50%', flexShrink: 0, border: '1px solid color-mix(in srgb,var(--accent-line) 60%,transparent)', background: 'var(--canvas)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><span className="qb-img qb-mark-q-sword" style={{ width: 20, height: 22, backgroundSize: 'contain' }} /></span>}
+      <div style={{ maxWidth: '78%', display: 'flex', flexDirection: 'column', gap: 8, padding: '12px 14px', borderRadius: tutor ? '4px 14px 14px 14px' : '14px 4px 14px 14px', background: tutor ? 'var(--surface)' : 'var(--surface-hover)', border: tutor ? 'var(--border-hairline)' : '1px solid color-mix(in srgb,var(--accent-line) 50%,transparent)', font: '400 15px/1.6 var(--font-body)', color: 'var(--text-primary)' }}>
         <div>{m.text}</div>
         {m.refs && m.refs.length > 0 && (
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
@@ -27,7 +27,7 @@ export function TutorPanel({ messages = [], onSend, suggestions = [], contextLab
   return (
     <section className="qb-panel" aria-label={title} style={{ display: 'flex', flexDirection: 'column', padding: 0, overflow: 'hidden', minHeight: 420, ...style }}>
       <header style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '12px 12px 12px 20px', borderBottom: '1px solid var(--divider)' }}>
-        <Icon name="message-circle" size={18} color="var(--qb-gold)" />
+        <Icon name="message-circle" size={18} color="var(--text-accent)" />
         <span style={{ font: '600 16px/1.2 var(--font-serif)', fontSize: 19, color: 'var(--text-primary)' }}>{title}</span>
         {demo && <span className="qb-badge qb-badge--neutral" title="Respostas simuladas; sem conexão com IA real nem memória persistente">Demonstração</span>}
         <span style={{ flex: 1 }} />

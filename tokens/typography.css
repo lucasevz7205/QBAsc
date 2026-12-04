@@ -1,9 +1,18 @@
-/* Typography. Cinzel / Cormorant Garamond are Google substitutes for the reference lettering. */
+/* Tipografia. Vale igual nos temas claro e escuro.
+   Quatro vozes, cada uma com um trabalho:
+   - Cinzel: marca e títulos cerimoniais em caixa alta (substituta da caligrafia de referência).
+   - Cormorant Garamond: lema, subtítulos e floreios em itálico (substituta).
+   - Literata: títulos de conteúdo e texto de leitura (enunciado, explicação, verso do cartão). Serifa de livro,
+     com traço de pena e eixo de tamanho óptico: o desenho muda sozinho entre legenda e título.
+   - Source Sans 3: interface. Sem serifa humanista (formas abertas, itálico de verdade), no lugar da Inter.
+   - JetBrains Mono: códigos, cronômetros e referências legais.
+   Pesos: 400, 500 e 600. Nada acima de 600; a hierarquia vem do tamanho e do espaço. Nenhum texto abaixo de 12px. */
 :root{
   --font-display:'Cinzel','Trajan Pro',Georgia,serif;          /* brand + ceremonial titles, caps */
   --font-serif:'Cormorant Garamond',Georgia,serif;             /* subtitles, motto, italic flourishes */
-  --font-heading:Georgia,'Cormorant Garamond',serif;           /* content headings in study areas */
-  --font-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-heading:'Literata',Georgia,'Times New Roman',serif;   /* content headings in study areas */
+  --font-reading:'Literata',Georgia,'Times New Roman',serif;   /* leitura longa: enunciado, explicação, cartão */
+  --font-body:'Source Sans 3','Segoe UI',system-ui,-apple-system,sans-serif;
   --font-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
 
   --fs-display:56px;   --fs-display-sm:36px;
@@ -11,28 +20,30 @@
   --fs-body-lg:18px; --fs-body:16px; --fs-label:14px; --fs-caption:13px; --fs-overline:12px;
 
   --lh-tight:1.15; /* @kind font */
-  --lh-heading:1.25; /* @kind font */
+  --lh-heading:1.22; /* @kind font */
   --lh-body:1.6; /* @kind font */
+  --lh-reading:1.7; /* @kind font */               /* serifa pede um pouco mais de entrelinha */
   --lh-ui:1.4; /* @kind font */
   --fw-regular:400; /* @kind font */
   --fw-medium:500; /* @kind font */
   --fw-semibold:600; /* @kind font */
-  --fw-bold:700; /* @kind font */
+  --fw-bold:600; /* @kind font */                   /* legado: 700 saiu do sistema; aponta para 600 */
 
   --tracking-display:.04em; /* @kind font */     /* Cinzel caps */
   --tracking-subtitle:.32em; /* @kind font */    /* "A  A S C E N S Ã O" */
-  --tracking-overline:.16em; /* @kind font */    /* section labels, short only */
+  --tracking-overline:.1em; /* @kind font */     /* section labels, short only */
+  --tracking-heading:-.01em; /* @kind font */    /* títulos de 24px para cima */
   --tracking-body:0; /* @kind font */
 
-  --measure:68ch; /* @kind font */               /* long reading line */
+  --measure:66ch; /* @kind font */               /* long reading line */
 
   /* Semantic */
   --type-brand:var(--fw-semibold) var(--fs-display)/var(--lh-tight) var(--font-display); /* @kind font */
-  --type-h1:var(--fw-regular) var(--fs-h1)/var(--lh-heading) var(--font-heading); /* @kind font */
-  --type-h2:var(--fw-regular) var(--fs-h2)/var(--lh-heading) var(--font-heading); /* @kind font */
-  --type-h3:var(--fw-semibold) var(--fs-h3)/var(--lh-heading) var(--font-body); /* @kind font */
+  --type-h1:var(--fw-medium) var(--fs-h1)/1.18 var(--font-heading); /* @kind font */
+  --type-h2:var(--fw-medium) var(--fs-h2)/var(--lh-heading) var(--font-heading); /* @kind font */
+  --type-h3:var(--fw-semibold) var(--fs-h3)/1.25 var(--font-body); /* @kind font */
   --type-body:var(--fw-regular) var(--fs-body)/var(--lh-body) var(--font-body); /* @kind font */
-  --type-reading:var(--fw-regular) var(--fs-body-lg)/1.65 var(--font-body); /* @kind font */
+  --type-reading:var(--fw-regular) var(--fs-body-lg)/var(--lh-reading) var(--font-reading); /* @kind font */
   --type-label:var(--fw-medium) var(--fs-label)/var(--lh-ui) var(--font-body); /* @kind font */
   --type-caption:var(--fw-regular) var(--fs-caption)/var(--lh-ui) var(--font-body); /* @kind font */
 }

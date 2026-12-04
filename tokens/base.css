@@ -1,12 +1,18 @@
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--canvas);color:var(--text-primary);font:var(--type-body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-h1,h2,h3,h4,p{margin:0;text-wrap:pretty}
-a{color:var(--qb-gold);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(208,179,134,.5)}
-a:hover{color:var(--qb-gold-bright);text-decoration-color:currentColor}
-::selection{background:rgba(242,199,110,.35);color:var(--qb-ivory)}
+body{margin:0;background:var(--canvas);color:var(--text-primary);font:var(--type-body);font-kerning:normal;font-optical-sizing:auto;font-variant-ligatures:common-ligatures contextual;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;hanging-punctuation:first}
+h1,h2,h3,h4,p{margin:0}
+h1,h2,h3,h4{text-wrap:balance}
+h1,h2{letter-spacing:var(--tracking-heading)}
+p,li,blockquote{text-wrap:pretty}
+em,i,cite{font-style:italic}
+/* Números em colunas (tabelas, cronômetros, placares) não dançam; no texto corrido ficam proporcionais. */
+table,time,.qb-num{font-variant-numeric:tabular-nums lining-nums}
+a{color:var(--text-accent);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:from-font;text-decoration-color:color-mix(in srgb,var(--text-accent) 50%,transparent)}
+a:hover{color:var(--accent-hero);text-decoration-color:currentColor}
+::selection{background:color-mix(in srgb,var(--accent-hero) 35%,transparent);color:var(--text-primary)}
 :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
-button{font:inherit;color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0ms!important;transition-duration:0ms!important;scroll-behavior:auto!important}}
 @keyframes qb-spin{to{transform:rotate(360deg)}}
 @keyframes qb-rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}

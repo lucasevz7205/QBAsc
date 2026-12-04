@@ -8,7 +8,7 @@ export function Flashcard({ front, back, deck, origin, onOpenOrigin, flipped: fl
   const [inner, setInner] = React.useState(false);
   const flipped = flippedProp ?? inner;
   const flip = () => { setInner(f => !f); onFlip && onFlip(!flipped); };
-  const face = { background: 'var(--surface)', border: '1px solid rgba(208,179,134,.5)', boxShadow: 'var(--shadow-raised)', padding: 'clamp(20px,3vw,32px)', gap: 16 };
+  const face = { background: 'var(--surface)', border: '1px solid color-mix(in srgb,var(--accent-line) 50%,transparent)', boxShadow: 'var(--shadow-raised)', padding: 'clamp(20px,3vw,32px)', gap: 16 };
   const Head = ({ label }) => (
     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
       <span className="qb-overline">{label}</span>
@@ -22,7 +22,7 @@ export function Flashcard({ front, back, deck, origin, onOpenOrigin, flipped: fl
           <section className="qb-flash__face" style={face} aria-hidden={flipped}>
             <Head label="Frente" />
             <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center' }}>
-              <p style={{ font: '400 clamp(20px,2.4vw,26px)/1.4 var(--font-heading)', color: 'var(--text-primary)', maxWidth: '30ch' }}>{front}</p>
+              <p style={{ font: '500 clamp(20px,2.4vw,26px)/1.4 var(--font-heading)', color: 'var(--text-primary)', maxWidth: '30ch' }}>{front}</p>
             </div>
             <div style={{ display: 'flex', justifyContent: 'center' }}>
               <Button variant="secondary" icon="repeat" onClick={flip} tabIndex={flipped ? -1 : 0}>Mostrar resposta</Button>
@@ -31,7 +31,7 @@ export function Flashcard({ front, back, deck, origin, onOpenOrigin, flipped: fl
           <section className="qb-flash__face qb-flash__face--back" style={face} aria-hidden={!flipped}>
             <Head label="Verso" />
             <div style={{ flex: 1, display: 'flex', alignItems: 'center', overflowY: 'auto' }}>
-              <div style={{ font: '400 17px/1.65 var(--font-body)', color: 'var(--text-secondary)', maxWidth: 'var(--measure)', margin: '0 auto' }}>{back}</div>
+              <div style={{ font: '400 17px/var(--lh-reading) var(--font-reading)', color: 'var(--text-secondary)', maxWidth: 'var(--measure)', margin: '0 auto' }}>{back}</div>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
               {origin ? <button className="qb-linkbtn" onClick={onOpenOrigin} tabIndex={flipped ? 0 : -1}><Icon name="network" size={15} />Origem: {origin}</button> : <span />}

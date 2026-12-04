@@ -91,7 +91,7 @@ function BrandLogo({
     }, /*#__PURE__*/React.createElement("span", {
       style: {
         font: `600 ${fs}px/1 var(--font-display)`,
-        color: 'var(--qb-ivory)',
+        color: 'var(--text-primary)',
         letterSpacing: '.02em',
         whiteSpace: 'nowrap'
       }
@@ -106,12 +106,12 @@ function BrandLogo({
       style: {
         flex: 1,
         height: 1,
-        background: 'linear-gradient(90deg,rgba(208,179,134,0),var(--qb-gold))'
+        background: 'linear-gradient(90deg,color-mix(in srgb,var(--accent-line) 0%,transparent),var(--accent))'
       }
     }), /*#__PURE__*/React.createElement("span", {
       style: {
         font: `500 ${fs * 0.42}px/1 var(--font-display)`,
-        color: 'var(--qb-gold)',
+        color: 'var(--text-accent)',
         letterSpacing: 'var(--tracking-subtitle)',
         whiteSpace: 'nowrap',
         marginRight: '-.32em'
@@ -120,12 +120,12 @@ function BrandLogo({
       style: {
         flex: 1,
         height: 1,
-        background: 'linear-gradient(90deg,var(--qb-gold),rgba(208,179,134,0))'
+        background: 'linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent-line) 0%,transparent))'
       }
     })), showMotto && /*#__PURE__*/React.createElement("span", {
       style: {
         font: `italic 500 ${fs * 0.4}px/1.2 var(--font-serif)`,
-        color: 'var(--qb-parchment)',
+        color: 'var(--text-secondary)',
         whiteSpace: 'nowrap',
         marginTop: fs * 0.1
       }
@@ -154,13 +154,13 @@ function BrandLogo({
   }, /*#__PURE__*/React.createElement("span", {
     style: {
       font: `600 ${size * 0.62}px/1 var(--font-serif)`,
-      color: 'var(--qb-ivory)',
+      color: 'var(--text-primary)',
       whiteSpace: 'nowrap'
     }
   }, "Quebrando a Banca"), /*#__PURE__*/React.createElement("span", {
     style: {
       font: `italic 500 ${size * 0.36}px/1 var(--font-serif)`,
-      color: 'var(--qb-gold)',
+      color: 'var(--text-accent)',
       letterSpacing: '.28em',
       whiteSpace: 'nowrap'
     }
@@ -189,7 +189,7 @@ function HeroAscension({
   style
 }) {
   const pos = focal === 'right' ? '70% 35%' : focal === 'center' ? '50% 40%' : '30% 40%';
-  const protect = overlay === 'strong' ? 'linear-gradient(90deg,rgba(10,30,52,.97) 0%,rgba(10,30,52,.88) 34%,rgba(10,30,52,.35) 64%,rgba(10,30,52,.05) 100%)' : 'var(--gradient-scene-protect)';
+  const protect = overlay === 'strong' ? 'linear-gradient(90deg,color-mix(in srgb,var(--canvas) 97%,transparent) 0%,color-mix(in srgb,var(--canvas) 88%,transparent) 34%,color-mix(in srgb,var(--canvas) 35%,transparent) 64%,color-mix(in srgb,var(--canvas) 5%,transparent) 100%)' : 'var(--gradient-scene-protect)';
   return /*#__PURE__*/React.createElement("section", {
     style: {
       position: 'relative',
@@ -197,7 +197,7 @@ function HeroAscension({
       borderRadius: radius,
       minHeight: height,
       border: 'var(--border-hairline)',
-      background: 'var(--qb-midnight)',
+      background: 'var(--surface-sunken)',
       isolation: 'isolate',
       ...style
     }
@@ -226,7 +226,7 @@ function HeroAscension({
       right: 0,
       bottom: 0,
       height: '45%',
-      background: 'linear-gradient(180deg,rgba(10,30,52,0),rgba(10,30,52,.75))',
+      background: 'linear-gradient(180deg,color-mix(in srgb,var(--canvas) 0%,transparent),color-mix(in srgb,var(--canvas) 75%,transparent))',
       zIndex: -1
     }
   }), /*#__PURE__*/React.createElement("div", {
@@ -243,19 +243,19 @@ function HeroAscension({
   }, eyebrow && /*#__PURE__*/React.createElement("span", {
     className: "qb-overline",
     style: {
-      color: 'var(--qb-gold)'
+      color: 'var(--text-accent)'
     }
   }, eyebrow), title && /*#__PURE__*/React.createElement("h1", {
     style: {
       font: '600 clamp(32px,4.4vw,52px)/1.08 var(--font-display)',
-      color: 'var(--qb-ivory)',
+      color: 'var(--text-primary)',
       letterSpacing: '.02em',
-      textShadow: '0 2px 18px rgba(8,10,15,.6)'
+      textShadow: '0 2px 18px color-mix(in srgb,var(--shadow-ink) 60%,transparent)'
     }
   }, title), subtitle && /*#__PURE__*/React.createElement("p", {
     style: {
       font: 'italic 500 clamp(18px,1.8vw,22px)/1.4 var(--font-serif)',
-      color: 'var(--qb-parchment)',
+      color: 'var(--text-secondary)',
       maxWidth: 480
     }
   }, subtitle), children && /*#__PURE__*/React.createElement("div", {
@@ -445,9 +445,9 @@ function AchievementEmblem({
       position: 'absolute',
       inset: 0,
       borderRadius: '18%',
-      backgroundColor: 'var(--qb-obsidian)',
+      backgroundColor: 'var(--surface-deep)',
       filter: locked ? 'grayscale(1) brightness(.45)' : state === 'in-progress' ? 'saturate(.7) brightness(.8)' : 'none',
-      boxShadow: state === 'earned' ? '0 0 28px -6px rgba(242,199,110,.45)' : 'none'
+      boxShadow: state === 'earned' ? '0 0 28px -6px color-mix(in srgb,var(--accent-hero) 45%,transparent)' : 'none'
     }
   }), locked && /*#__PURE__*/React.createElement("span", {
     "aria-hidden": "true",
@@ -457,7 +457,7 @@ function AchievementEmblem({
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
-      color: 'var(--qb-parchment)'
+      color: 'var(--text-secondary)'
     }
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
     name: "lock",
@@ -471,7 +471,7 @@ function AchievementEmblem({
       width: 28,
       height: 28,
       borderRadius: '50%',
-      background: 'var(--qb-navy-deep)',
+      background: 'var(--canvas)',
       border: '1px solid var(--state-correct)',
       color: 'var(--state-correct)',
       display: 'flex',
@@ -494,7 +494,7 @@ function AchievementEmblem({
     style: {
       font: '600 13px/1.2 var(--font-display)',
       letterSpacing: '.12em',
-      color: locked ? 'var(--text-muted)' : 'var(--qb-ivory)',
+      color: locked ? 'var(--text-muted)' : 'var(--text-primary)',
       textTransform: 'uppercase'
     }
   }, e.name), /*#__PURE__*/React.createElement("span", {
@@ -669,7 +669,7 @@ function ProgressBar({
   style
 }) {
   const pct = Math.max(0, Math.min(1, value)) * 100;
-  const fill = tone === 'correct' ? 'var(--state-correct)' : tone === 'gold' ? 'var(--qb-gold)' : 'var(--state-progress)';
+  const fill = tone === 'correct' ? 'var(--state-correct)' : tone === 'gold' ? 'var(--accent)' : 'var(--state-progress)';
   const h = size === 'sm' ? 4 : size === 'lg' ? 10 : 6;
   const text = valueText || `${Math.round(pct)}%`;
   return /*#__PURE__*/React.createElement("div", {
@@ -753,7 +753,7 @@ function Flashcard({
   };
   const face = {
     background: 'var(--surface)',
-    border: '1px solid rgba(208,179,134,.5)',
+    border: '1px solid color-mix(in srgb,var(--accent-line) 50%,transparent)',
     boxShadow: 'var(--shadow-raised)',
     padding: 'clamp(20px,3vw,32px)',
     gap: 16
@@ -805,7 +805,7 @@ function Flashcard({
     }
   }, /*#__PURE__*/React.createElement("p", {
     style: {
-      font: '400 clamp(20px,2.4vw,26px)/1.4 var(--font-heading)',
+      font: '500 clamp(20px,2.4vw,26px)/1.4 var(--font-heading)',
       color: 'var(--text-primary)',
       maxWidth: '30ch'
     }
@@ -834,7 +834,7 @@ function Flashcard({
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      font: '400 17px/1.65 var(--font-body)',
+      font: '400 17px/var(--lh-reading) var(--font-reading)',
       color: 'var(--text-secondary)',
       maxWidth: 'var(--measure)',
       margin: '0 auto'
@@ -899,7 +899,7 @@ const H = ({
 }) => /*#__PURE__*/React.createElement("h3", {
   className: "qb-overline",
   style: {
-    color: 'var(--qb-gold)'
+    color: 'var(--text-accent)'
   }
 }, children);
 function ConceptPanel({
@@ -938,8 +938,8 @@ function ConceptPanel({
       justifyContent: 'flex-start',
       padding: '0 20px',
       borderBottom: '1px solid var(--divider)',
-      background: 'rgba(242,199,110,.06)',
-      color: 'var(--qb-gold-bright)',
+      background: 'color-mix(in srgb,var(--accent-hero) 6%,transparent)',
+      color: 'var(--accent-hero)',
       width: '100%'
     }
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
@@ -987,7 +987,7 @@ function ConceptPanel({
     onClick: onClose
   })), /*#__PURE__*/React.createElement("h2", {
     style: {
-      font: '400 26px/1.2 var(--font-heading)',
+      font: '500 26px/1.2 var(--font-heading)',
       color: 'var(--text-primary)'
     }
   }, title), mastery && /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(__ds_scope.Badge, {
@@ -1000,7 +1000,7 @@ function ConceptPanel({
     }
   }, /*#__PURE__*/React.createElement(H, null, "Resumo"), /*#__PURE__*/React.createElement("p", {
     style: {
-      font: '400 16px/1.65 var(--font-body)',
+      font: '400 16px/var(--lh-reading) var(--font-reading)',
       color: 'var(--text-secondary)',
       maxWidth: 'var(--measure)'
     }
@@ -1367,7 +1367,7 @@ function MindMapCanvas({
       padding: 0,
       touchAction: 'none',
       cursor: drag.current ? 'grabbing' : 'grab',
-      backgroundImage: 'radial-gradient(circle at 50% 50%,rgba(30,65,102,.55) 0%,rgba(16,28,45,0) 65%),radial-gradient(rgba(165,138,103,.14) 1px,transparent 1px)',
+      backgroundImage: 'radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--surface-hover) 55%,transparent) 0%,color-mix(in srgb,var(--surface-sunken) 0%,transparent) 65%),radial-gradient(color-mix(in srgb,var(--border-strong) 14%,transparent) 1px,transparent 1px)',
       backgroundSize: '100% 100%,28px 28px',
       ...style
     },
@@ -1471,7 +1471,7 @@ function MindMapCanvas({
       key: n.id,
       d: `M${a.x},${a.y} Q${mx * 1.05},${my * 0.95} ${b.x},${b.y}`,
       fill: "none",
-      stroke: on ? 'var(--qb-gold-bright)' : 'rgba(165,138,103,.45)',
+      stroke: on ? 'var(--accent-hero)' : 'color-mix(in srgb,var(--border-strong) 45%,transparent)',
       strokeWidth: on ? 2 : 1.25,
       opacity: related(n.id) ? 1 : 0.35
     });
@@ -1502,11 +1502,11 @@ function MindMapCanvas({
       }
     }, n.label), hidden > 0 && /*#__PURE__*/React.createElement("span", {
       style: {
-        font: '500 11px/1 var(--font-mono)',
-        color: 'var(--qb-gold)',
+        font: '500 12px/1 var(--font-mono)',
+        color: 'var(--text-accent)',
         padding: '3px 6px',
         borderRadius: 6,
-        background: 'rgba(208,179,134,.12)'
+        background: 'color-mix(in srgb,var(--accent-line) 12%,transparent)'
       }
     }, "+", hidden));
   })));
@@ -1534,7 +1534,7 @@ const Divider = () => /*#__PURE__*/React.createElement("span", {
     width: 1,
     alignSelf: 'stretch',
     margin: '14px 0',
-    background: 'linear-gradient(180deg,rgba(208,179,134,0),rgba(208,179,134,.55),rgba(208,179,134,0))'
+    background: 'linear-gradient(180deg,color-mix(in srgb,var(--accent-line) 0%,transparent),color-mix(in srgb,var(--accent-line) 55%,transparent),color-mix(in srgb,var(--accent-line) 0%,transparent))'
   }
 });
 function BrandHeader({
@@ -1564,9 +1564,9 @@ function BrandHeader({
     alignItems: 'center',
     gap: 16,
     overflow: 'hidden',
-    background: 'linear-gradient(180deg,#0F2640 0%,#0A1E34 100%)',
-    border: floating ? '1px solid rgba(208,179,134,.45)' : 0,
-    borderBottom: '1px solid rgba(208,179,134,.35)',
+    background: 'linear-gradient(180deg,var(--header-top) 0%,var(--canvas) 100%)',
+    border: floating ? '1px solid color-mix(in srgb,var(--accent-line) 45%,transparent)' : 0,
+    borderBottom: '1px solid color-mix(in srgb,var(--accent-line) 35%,transparent)',
     borderRadius: floating ? 'var(--radius-card)' : 0,
     boxShadow: floating ? 'var(--shadow-raised)' : 'none',
     ...style
@@ -1574,6 +1574,7 @@ function BrandHeader({
   if (variant === 'compact') {
     return /*#__PURE__*/React.createElement("header", {
       ref: ref,
+      className: "qb-ink",
       style: {
         ...shell,
         height: 'var(--header-h-compact)',
@@ -1599,6 +1600,7 @@ function BrandHeader({
   }
   return /*#__PURE__*/React.createElement("header", {
     ref: ref,
+    className: "qb-ink",
     style: {
       ...shell,
       height: 'var(--header-h)',
@@ -1637,13 +1639,13 @@ function BrandHeader({
   }, /*#__PURE__*/React.createElement("span", {
     style: {
       font: '600 24px/1 var(--font-serif)',
-      color: 'var(--qb-ivory)',
+      color: 'var(--text-primary)',
       whiteSpace: 'nowrap'
     }
   }, "Quebrando a Banca"), /*#__PURE__*/React.createElement("span", {
     style: {
       font: 'italic 500 14px/1 var(--font-serif)',
-      color: 'var(--qb-gold)',
+      color: 'var(--text-accent)',
       letterSpacing: '.3em',
       whiteSpace: 'nowrap'
     }
@@ -1708,13 +1710,13 @@ function BrandHeader({
       width: 38,
       height: 38,
       borderRadius: '50%',
-      border: '1.5px solid var(--qb-gold)',
+      border: '1.5px solid var(--border-accent)',
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
       font: '600 14px/1 var(--font-display)',
-      color: 'var(--qb-gold)',
-      background: 'var(--qb-navy-raised)'
+      color: 'var(--text-accent)',
+      background: 'var(--surface)'
     }
   }, user.initials) : /*#__PURE__*/React.createElement(__ds_scope.Icon, {
     name: "circle-user",
@@ -1749,14 +1751,14 @@ function Ring({
     cy: size / 2,
     r: r,
     fill: "none",
-    stroke: "rgba(208,179,134,.18)",
+    stroke: "color-mix(in srgb,var(--accent-line) 18%,transparent)",
     strokeWidth: stroke
   }), /*#__PURE__*/React.createElement("circle", {
     cx: size / 2,
     cy: size / 2,
     r: r,
     fill: "none",
-    stroke: "var(--qb-gold-bright)",
+    stroke: "var(--accent-hero)",
     strokeWidth: stroke,
     strokeLinecap: "round",
     strokeDasharray: c,
@@ -1800,8 +1802,8 @@ function RadialNavigation({
       alignItems: 'center',
       justifyContent: 'center',
       textAlign: 'center',
-      background: 'radial-gradient(circle at 50% 35%,#173653 0%,#0A1E34 75%)',
-      boxShadow: 'inset 0 0 0 1px rgba(208,179,134,.4), 0 20px 50px -20px rgba(8,10,15,.9)'
+      background: 'radial-gradient(circle at 50% 35%,var(--surface) 0%,var(--canvas) 75%)',
+      boxShadow: 'inset 0 0 0 1px color-mix(in srgb,var(--accent-line) 40%,transparent), 0 20px 50px -20px color-mix(in srgb,var(--shadow-ink) 90%,transparent)'
     }
   }, artifact && /*#__PURE__*/React.createElement("div", {
     className: "qb-img qb-artifact-disc",
@@ -1828,13 +1830,13 @@ function RadialNavigation({
     style: {
       position: 'relative',
       font: '600 44px/1 var(--font-display)',
-      color: 'var(--qb-ivory)',
+      color: 'var(--text-primary)',
       marginTop: 6
     }
   }, pct, /*#__PURE__*/React.createElement("span", {
     style: {
       fontSize: 22,
-      color: 'var(--qb-gold)'
+      color: 'var(--text-accent)'
     }
   }, "%")), center.label && /*#__PURE__*/React.createElement("span", {
     style: {
@@ -1878,11 +1880,11 @@ function RadialNavigation({
         width: 40,
         height: 40,
         borderRadius: '50%',
-        border: '1px solid rgba(208,179,134,.55)',
+        border: '1px solid color-mix(in srgb,var(--accent-line) 55%,transparent)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        color: 'var(--qb-gold)'
+        color: 'var(--text-accent)'
       }
     }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
       name: it.icon,
@@ -1932,7 +1934,7 @@ function RadialNavigation({
       position: 'absolute',
       inset: 64 - 2,
       borderRadius: '50%',
-      border: '1px solid rgba(165,138,103,.35)'
+      border: '1px solid color-mix(in srgb,var(--border-strong) 35%,transparent)'
     }
   }), /*#__PURE__*/React.createElement("div", {
     "aria-hidden": "true",
@@ -1940,7 +1942,7 @@ function RadialNavigation({
       position: 'absolute',
       inset: 64 + 30,
       borderRadius: '50%',
-      border: '1px dashed rgba(165,138,103,.25)'
+      border: '1px dashed color-mix(in srgb,var(--border-strong) 25%,transparent)'
     }
   }), /*#__PURE__*/React.createElement("div", {
     "aria-hidden": "true",
@@ -1948,7 +1950,7 @@ function RadialNavigation({
       position: 'absolute',
       inset: 18,
       borderRadius: '50%',
-      border: '1px solid rgba(165,138,103,.12)'
+      border: '1px solid color-mix(in srgb,var(--border-strong) 12%,transparent)'
     }
   }), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -2008,7 +2010,7 @@ function AnswerActionBar({
       flexWrap: 'wrap',
       padding: '12px 16px',
       borderTop: '1px solid var(--divider)',
-      background: 'rgba(10,30,52,.92)',
+      background: 'color-mix(in srgb,var(--canvas) 92%,transparent)',
       backdropFilter: 'blur(8px)',
       ...(sticky ? {
         position: 'sticky',
@@ -2076,7 +2078,7 @@ function Section({
       font: '600 12px/1.2 var(--font-body)',
       letterSpacing: '.14em',
       textTransform: 'uppercase',
-      color: 'var(--qb-gold)'
+      color: 'var(--text-accent)'
     }
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
     name: icon,
@@ -2125,9 +2127,9 @@ function FeedbackDrawer({
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
-      border: '1px solid var(--qb-gold)',
+      border: '1px solid var(--border-accent)',
       font: '600 26px/1 var(--font-display)',
-      color: 'var(--qb-gold)',
+      color: 'var(--text-accent)',
       flexShrink: 0
     },
     "aria-hidden": "true"
@@ -2140,7 +2142,7 @@ function FeedbackDrawer({
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
-      font: '400 22px/1.2 var(--font-heading)',
+      font: '500 22px/1.2 var(--font-heading)',
       color: 'var(--text-primary)'
     }
   }, "Gabarito: ", answerKey === 'C' ? 'Certo' : 'Errado'), result && /*#__PURE__*/React.createElement(__ds_scope.Badge, {
@@ -2150,7 +2152,7 @@ function FeedbackDrawer({
     icon: "scale"
   }, /*#__PURE__*/React.createElement("p", {
     style: {
-      font: '400 16px/1.65 var(--font-body)',
+      font: '400 16px/var(--lh-reading) var(--font-reading)',
       color: 'var(--text-secondary)'
     }
   }, explanation), legalBasis && /*#__PURE__*/React.createElement("span", {
@@ -2249,7 +2251,7 @@ function FeedbackDrawer({
     style: {
       position: 'absolute',
       inset: 0,
-      background: 'rgba(8,10,15,.55)'
+      background: 'color-mix(in srgb,var(--scrim-ink) 55%,transparent)'
     }
   }), /*#__PURE__*/React.createElement("aside", {
     role: "dialog",
@@ -2261,7 +2263,7 @@ function FeedbackDrawer({
       display: 'flex',
       flexDirection: 'column',
       background: 'var(--surface)',
-      borderLeft: '1px solid rgba(208,179,134,.45)',
+      borderLeft: '1px solid color-mix(in srgb,var(--accent-line) 45%,transparent)',
       boxShadow: 'var(--shadow-drawer)',
       animation: 'qb-rise var(--dur-slow) var(--ease-enter)'
     }
@@ -2488,30 +2490,30 @@ try { (() => {
 const TONES = {
   fatigue: {
     icon: 'coffee',
-    color: 'var(--qb-gold-bright)',
-    bg: 'rgba(242,199,110,.07)',
-    border: 'rgba(242,199,110,.45)',
+    color: 'var(--accent-hero)',
+    bg: 'color-mix(in srgb,var(--accent-hero) 7%,transparent)',
+    border: 'color-mix(in srgb,var(--accent-hero) 45%,transparent)',
     label: 'Pausa sugerida'
   },
   attention: {
     icon: 'eye',
-    color: 'var(--qb-moonlight)',
-    bg: 'rgba(200,217,234,.06)',
-    border: 'rgba(200,217,234,.35)',
+    color: 'var(--info)',
+    bg: 'color-mix(in srgb,var(--info) 6%,transparent)',
+    border: 'color-mix(in srgb,var(--info) 35%,transparent)',
     label: 'Atenção'
   },
   trap: {
     icon: 'shield-alert',
     color: 'var(--state-incorrect)',
-    bg: 'rgba(238,138,124,.07)',
-    border: 'rgba(238,138,124,.45)',
+    bg: 'color-mix(in srgb,var(--state-incorrect) 7%,transparent)',
+    border: 'color-mix(in srgb,var(--state-incorrect) 45%,transparent)',
     label: 'Pegadinha frequente'
   },
   info: {
     icon: 'info',
-    color: 'var(--qb-gold)',
-    bg: 'rgba(208,179,134,.06)',
-    border: 'rgba(208,179,134,.4)',
+    color: 'var(--text-accent)',
+    bg: 'color-mix(in srgb,var(--accent-line) 6%,transparent)',
+    border: 'color-mix(in srgb,var(--accent-line) 40%,transparent)',
     label: 'Dica'
   }
 };
@@ -2548,7 +2550,7 @@ function CognitiveAlertBanner({
       justifyContent: 'center',
       color: t.color,
       border: `1px solid ${t.border}`,
-      background: 'rgba(10,30,52,.5)'
+      background: 'color-mix(in srgb,var(--canvas) 50%,transparent)'
     }
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
     name: t.icon,
@@ -2650,7 +2652,7 @@ function StudySessionHeader({
     }
   }, subject), /*#__PURE__*/React.createElement("span", {
     style: {
-      font: '400 18px/1.25 var(--font-heading)',
+      font: '500 18px/1.25 var(--font-heading)',
       color: 'var(--text-primary)',
       whiteSpace: 'nowrap',
       overflow: 'hidden',
@@ -2688,7 +2690,7 @@ function StudySessionHeader({
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
     name: "timer",
     size: 16,
-    color: "var(--qb-gold)"
+    color: "var(--text-accent)"
   }), fmt(elapsed)), onTogglePause && /*#__PURE__*/React.createElement(__ds_scope.IconButton, {
     icon: paused ? 'play' : 'pause',
     label: paused ? 'Retomar' : 'Pausar',
@@ -2723,8 +2725,8 @@ function Bubble({
       height: 32,
       borderRadius: '50%',
       flexShrink: 0,
-      border: '1px solid rgba(208,179,134,.6)',
-      background: 'var(--qb-navy-deep)',
+      border: '1px solid color-mix(in srgb,var(--accent-line) 60%,transparent)',
+      background: 'var(--canvas)',
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center'
@@ -2744,8 +2746,8 @@ function Bubble({
       gap: 8,
       padding: '12px 14px',
       borderRadius: tutor ? '4px 14px 14px 14px' : '14px 4px 14px 14px',
-      background: tutor ? 'var(--surface)' : 'var(--qb-navy-hover)',
-      border: tutor ? 'var(--border-hairline)' : '1px solid rgba(208,179,134,.5)',
+      background: tutor ? 'var(--surface)' : 'var(--surface-hover)',
+      border: tutor ? 'var(--border-hairline)' : '1px solid color-mix(in srgb,var(--accent-line) 50%,transparent)',
       font: '400 15px/1.6 var(--font-body)',
       color: 'var(--text-primary)'
     }
@@ -2813,7 +2815,7 @@ function TutorPanel({
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
     name: "message-circle",
     size: 18,
-    color: "var(--qb-gold)"
+    color: "var(--text-accent)"
   }), /*#__PURE__*/React.createElement("span", {
     style: {
       font: '600 16px/1.2 var(--font-serif)',
@@ -2936,6 +2938,7 @@ try { (() => {
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 (() => {
   const KEY = 'qb-uikit-view';
+  const THEME_KEY = 'qb-uikit-theme';
   function App() {
     const [view, setView] = React.useState(() => new URLSearchParams(location.search).get('view') || localStorage.getItem(KEY) || 'dashboard');
     const [session, setSession] = React.useState({
@@ -2954,10 +2957,16 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
     const [returnTo, setReturnTo] = React.useState(null);
     const [elapsed, setElapsed] = React.useState(0);
     const [paused, setPaused] = React.useState(false);
+    const [theme, setTheme] = React.useState(() => document.documentElement.getAttribute('data-qb-theme') || 'dark');
     React.useEffect(() => {
       localStorage.setItem(KEY, view);
       window.scrollTo(0, 0);
     }, [view]);
+    // O tema escolhido vale para o documento inteiro (sessões ficam fora do AppShell). O padrão é o escuro.
+    React.useEffect(() => {
+      document.documentElement.setAttribute('data-qb-theme', theme);
+      localStorage.setItem(THEME_KEY, theme);
+    }, [theme]);
     React.useEffect(() => {
       if (!['questions', 'flashcards'].includes(view) || paused) return;
       const t = setInterval(() => setElapsed(e => e + 1), 1000);
@@ -2996,7 +3005,9 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
       active: view,
       onNavigate: go,
       onProfile: () => go('welcome'),
-      wide: view === 'map'
+      wide: view === 'map',
+      theme: theme,
+      onTheme: setTheme
     }, view === 'dashboard' && /*#__PURE__*/React.createElement(Dashboard, {
       go: go,
       progress: progress
@@ -3046,12 +3057,21 @@ try { (() => {
     label: 'Tutor',
     icon: 'message-circle'
   }];
+  const QB_THEMES = [{
+    id: 'dark',
+    label: 'Escuro'
+  }, {
+    id: 'light',
+    label: 'Claro'
+  }];
   function AppShell({
     active,
     onNavigate,
     onProfile,
     children,
-    wide
+    wide,
+    theme = 'dark',
+    onTheme
   }) {
     return /*#__PURE__*/React.createElement("div", {
       style: {
@@ -3074,7 +3094,23 @@ try { (() => {
       user: window.QB_DATA.user,
       onStats: () => onNavigate('dashboard'),
       onProfile: onProfile
-    })), /*#__PURE__*/React.createElement("main", {
+    }), onTheme && /*#__PURE__*/React.createElement("div", {
+      style: {
+        display: 'flex',
+        justifyContent: 'flex-end',
+        marginTop: 12
+      }
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "qb-seg",
+      role: "group",
+      "aria-label": "Tema"
+    }, QB_THEMES.map(t => /*#__PURE__*/React.createElement("button", {
+      key: t.id,
+      type: "button",
+      className: "qb-seg__opt",
+      "aria-pressed": theme === t.id,
+      onClick: () => onTheme(t.id)
+    }, t.label))))), /*#__PURE__*/React.createElement("main", {
       style: {
         flex: 1,
         width: '100%',
@@ -3126,8 +3162,8 @@ try { (() => {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        border: `1px solid ${done ? 'var(--state-correct)' : 'rgba(208,179,134,.55)'}`,
-        color: done ? 'var(--state-correct)' : 'var(--qb-gold)',
+        border: `1px solid ${done ? 'var(--state-correct)' : 'color-mix(in srgb,var(--accent-line) 55%,transparent)'}`,
+        color: done ? 'var(--state-correct)' : 'var(--text-accent)',
         flexShrink: 0
       }
     }, /*#__PURE__*/React.createElement(Icon, {
@@ -3320,7 +3356,7 @@ try { (() => {
       style: {
         font: '600 15px/1.2 var(--font-display)',
         letterSpacing: '.12em',
-        color: 'var(--qb-gold)'
+        color: 'var(--text-accent)'
       }
     }, "MARCOS DA ASCENS\xC3O"), /*#__PURE__*/React.createElement("div", {
       style: {
@@ -3422,7 +3458,7 @@ try { (() => {
       className: "qb-overline"
     }, "Revis\xE3o espa\xE7ada"), /*#__PURE__*/React.createElement("span", {
       style: {
-        font: '400 16px/1.2 var(--font-heading)',
+        font: '500 16px/1.2 var(--font-heading)',
         color: 'var(--text-primary)'
       }
     }, "Processo legislativo")), /*#__PURE__*/React.createElement(StudySessionHeader, {
@@ -3471,7 +3507,7 @@ try { (() => {
     }, /*#__PURE__*/React.createElement("span", {
       className: "qb-overline",
       style: {
-        color: 'var(--qb-gold)'
+        color: 'var(--text-accent)'
       }
     }, "Revis\xE3o conclu\xEDda"), /*#__PURE__*/React.createElement("h1", {
       style: {
@@ -3677,7 +3713,7 @@ try { (() => {
     }, /*#__PURE__*/React.createElement("span", {
       className: "qb-overline",
       style: {
-        color: 'var(--qb-gold)'
+        color: 'var(--text-accent)'
       }
     }, "Sess\xE3o conclu\xEDda"), /*#__PURE__*/React.createElement("h1", {
       style: {
@@ -3824,7 +3860,7 @@ try { (() => {
       className: "qb-overline"
     }, "Sess\xE3o de quest\xF5es"), /*#__PURE__*/React.createElement("span", {
       style: {
-        font: '400 16px/1.2 var(--font-heading)',
+        font: '500 16px/1.2 var(--font-heading)',
         color: 'var(--text-primary)'
       }
     }, "Processo legislativo")), /*#__PURE__*/React.createElement(StudySessionHeader, {
@@ -4083,6 +4119,7 @@ try { (() => {
   }) {
     const [email, setEmail] = React.useState('lucas@exemplo.com');
     return /*#__PURE__*/React.createElement("div", {
+      className: "qb-ink",
       style: {
         position: 'relative',
         minHeight: '100vh',
@@ -4106,7 +4143,7 @@ try { (() => {
         position: 'absolute',
         inset: 0,
         zIndex: -1,
-        background: 'linear-gradient(90deg,rgba(10,30,52,.97) 0%,rgba(10,30,52,.9) 32%,rgba(10,30,52,.4) 60%,rgba(10,30,52,.1) 100%),linear-gradient(180deg,rgba(10,30,52,0) 60%,rgba(10,30,52,.8) 100%)'
+        background: 'linear-gradient(90deg,color-mix(in srgb,var(--canvas) 97%,transparent) 0%,color-mix(in srgb,var(--canvas) 90%,transparent) 32%,color-mix(in srgb,var(--canvas) 40%,transparent) 60%,color-mix(in srgb,var(--canvas) 10%,transparent) 100%),linear-gradient(180deg,color-mix(in srgb,var(--canvas) 0%,transparent) 60%,color-mix(in srgb,var(--canvas) 80%,transparent) 100%)'
       }
     }), /*#__PURE__*/React.createElement("main", {
       style: {
@@ -4131,7 +4168,7 @@ try { (() => {
     }), /*#__PURE__*/React.createElement("p", {
       style: {
         font: 'italic 500 22px/1.35 var(--font-serif)',
-        color: 'var(--qb-parchment)'
+        color: 'var(--text-secondary)'
       }
     }, "Conhecimento \xB7 Estrat\xE9gia \xB7 Disciplina \xB7 Conquista"), /*#__PURE__*/React.createElement("form", {
       onSubmit: e => {

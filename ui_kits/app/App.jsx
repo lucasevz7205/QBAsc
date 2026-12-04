@@ -1,5 +1,6 @@
 (() => {
 const KEY = 'qb-uikit-view';
+const THEME_KEY = 'qb-uikit-theme';
 
 function App() {
   const [view, setView] = React.useState(() => new URLSearchParams(location.search).get('view') || localStorage.getItem(KEY) || 'dashboard');
@@ -10,7 +11,11 @@ function App() {
   const [elapsed, setElapsed] = React.useState(0);
   const [paused, setPaused] = React.useState(false);
 
+  const [theme, setTheme] = React.useState(() => document.documentElement.getAttribute('data-qb-theme') || 'dark');
+
   React.useEffect(() => { localStorage.setItem(KEY, view); window.scrollTo(0, 0); }, [view]);
+  // O tema escolhido vale para o documento inteiro (sessões ficam fora do AppShell). O padrão é o escuro.
+  React.useEffect(() => { document.documentElement.setAttribute('data-qb-theme', theme); localStorage.setItem(THEME_KEY, theme); }, [theme]);
   React.useEffect(() => {
     if (!['questions', 'flashcards'].includes(view) || paused) return;
     const t = setInterval(() => setElapsed(e => e + 1), 1000);
@@ -28,7 +33,7 @@ function App() {
   if (view === 'questions') return <QuestionSession session={session} setSession={setSession} go={go} {...timer} />;
   if (view === 'flashcards') return <FlashcardSession cards={cards} setCards={setCards} go={go} {...timer} />;
   return (
-    <AppShell active={view} onNavigate={go} onProfile={() => go('welcome')} wide={view === 'map'}>
+    <AppShell active={view} onNavigate={go} onProfile={() => go('welcome')} wide={view === 'map'} theme={theme} onTheme={setTheme}>
       {view === 'dashboard' && <Dashboard go={go} progress={progress} />}
       {view === 'map' && <MindMapScreen selected={mapSel} setSelected={setMapSel} returnTo={returnTo} onReturn={() => { const r = returnTo; setReturnTo(null); go(r.view); }} go={go} />}
       {view === 'tutor' && <TutorScreen session={session} go={go} />}
