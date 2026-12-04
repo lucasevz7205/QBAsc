@@ -67,7 +67,7 @@ export function MindMapCanvas({ nodes = [], selectedId, onSelect, defaultExpande
   const reset = () => { setUserZoom(1); setPan({ x: 0, y: 0 }); };
 
   const toolbar = (
-    <div style={{ position: 'absolute', top: 12, right: 12, display: 'flex', gap: 6, zIndex: 2 }}>
+    <div className="qb-s-408d32bf">
       <div className="qb-seg" role="group" aria-label="Visualização">
         <button className="qb-seg__opt" aria-pressed={view === 'map'} onClick={() => setView('map')} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><Icon name="network" size={16} />Mapa</button>
         <button className="qb-seg__opt" aria-pressed={view === 'list'} onClick={() => setView('list')} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><Icon name="list" size={16} />Lista</button>
@@ -81,44 +81,44 @@ export function MindMapCanvas({ nodes = [], selectedId, onSelect, defaultExpande
       return (
         <li>
           <div style={{ display: 'flex', alignItems: 'center', gap: 6, paddingLeft: depth * 22 }}>
-            {k.length ? <IconButton size="sm" icon={open ? 'chevron-down' : 'chevron-right'} label={open ? 'Recolher' : 'Expandir'} onClick={() => setExpanded(p => { const s = new Set(p); open ? s.delete(id) : s.add(id); return s; })} /> : <span style={{ width: 36 }} />}
+            {k.length ? <IconButton size="sm" icon={open ? 'chevron-down' : 'chevron-right'} label={open ? 'Recolher' : 'Expandir'} onClick={() => setExpanded(p => { const s = new Set(p); open ? s.delete(id) : s.add(id); return s; })} /> : <span className="qb-s-38729897" />}
             <button className="qb-navlink" aria-current={id === selectedId ? 'page' : undefined} onClick={() => onSelect && onSelect(id)} style={{ color: id === selectedId ? undefined : 'var(--text-primary)', fontWeight: depth < 2 ? 600 : 500 }}>
               {m && <Icon name={m[0]} size={15} color={m[1]} label={m[2]} />}{n.label}
             </button>
           </div>
-          {open && k.length > 0 && <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>{k.map(c => <Row key={c} id={c} depth={depth + 1} />)}</ul>}
+          {open && k.length > 0 && <ul className="qb-s-36cfca86">{k.map(c => <Row key={c} id={c} depth={depth + 1} />)}</ul>}
         </li>
       );
     };
     return (
       <div className="qb-panel qb-panel--sunken" style={{ position: 'relative', height, overflow: 'auto', padding: '64px 16px 16px', ...style }}>
         {toolbar}
-        <ul role="tree" style={{ listStyle: 'none', margin: 0, padding: 0 }}>{tree.root && <Row id={tree.root} depth={0} />}</ul>
+        <ul role="tree" className="qb-s-36cfca86">{tree.root && <Row id={tree.root} depth={0} />}</ul>
       </div>
     );
   }
 
   return (
-    <div ref={wrapRef} className="qb-panel qb-panel--sunken" style={{ position: 'relative', height, overflow: 'hidden', padding: 0, touchAction: 'none', cursor: drag.current ? 'grabbing' : 'grab', backgroundImage: 'radial-gradient(circle at 50% 50%,rgba(30,65,102,.55) 0%,rgba(16,28,45,0) 65%),radial-gradient(rgba(165,138,103,.14) 1px,transparent 1px)', backgroundSize: '100% 100%,28px 28px', ...style }}
+    <div ref={wrapRef} className="qb-panel qb-panel--sunken" style={{ position: 'relative', height, overflow: 'hidden', padding: 0, touchAction: 'none', cursor: drag.current ? 'grabbing' : 'grab', backgroundImage: 'radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--surface-hover) 55%,transparent) 0%,color-mix(in srgb,var(--surface-sunken) 0%,transparent) 65%),radial-gradient(color-mix(in srgb,var(--border-strong) 14%,transparent) 1px,transparent 1px)', backgroundSize: '100% 100%,28px 28px', ...style }}
       onPointerDown={e => { if (e.target.closest('button')) return; drag.current = { x: e.clientX - pan.x, y: e.clientY - pan.y }; e.currentTarget.setPointerCapture(e.pointerId); }}
       onPointerMove={e => { if (drag.current) setPan({ x: e.clientX - drag.current.x, y: e.clientY - drag.current.y }); }}
       onPointerUp={() => { drag.current = null; }}>
       {toolbar}
-      <div style={{ position: 'absolute', bottom: 12, right: 12, display: 'flex', flexDirection: 'column', gap: 6, zIndex: 2 }}>
+      <div className="qb-s-88111d7f">
         <IconButton variant="solid" size="sm" icon="zoom-in" label="Aproximar" onClick={() => setUserZoom(z => Math.min(2.2, z + 0.2))} />
         <IconButton variant="solid" size="sm" icon="zoom-out" label="Afastar" onClick={() => setUserZoom(z => Math.max(0.5, z - 0.2))} />
         <IconButton variant="solid" size="sm" icon="maximize" label="Enquadrar mapa" onClick={reset} />
         <IconButton variant="solid" size="sm" icon="locate-fixed" label="Centralizar no nó selecionado" onClick={() => centerOn(selectedId || tree.root)} />
       </div>
-      <div style={{ position: 'absolute', bottom: 14, left: 16, display: 'flex', gap: 14, flexWrap: 'wrap', zIndex: 2, font: '400 12px/1 var(--font-body)', color: 'var(--text-muted)' }}>
-        {['correct', 'incorrect', 'no-evidence'].map(k => <span key={k} style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><Icon name={MASTERY[k][0]} size={14} color={MASTERY[k][1]} />{MASTERY[k][2]}</span>)}
+      <div className="qb-s-fc2608dd">
+        {['correct', 'incorrect', 'no-evidence'].map(k => <span key={k} className="qb-s-05a934a2"><Icon name={MASTERY[k][0]} size={14} color={MASTERY[k][1]} />{MASTERY[k][2]}</span>)}
       </div>
       <div style={{ position: 'absolute', left: '50%', top: '50%', transform: `translate(${pan.x + off.x}px,${pan.y + off.y}px) scale(${zoom})`, transition: drag.current ? 'none' : 'transform var(--dur-slow) var(--ease-standard)' }}>
-        <svg width="1" height="1" style={{ position: 'absolute', overflow: 'visible' }} aria-hidden="true">
+        <svg width="1" height="1" className="qb-s-100f54ab" aria-hidden="true">
           {visible.filter(n => n.parent && pos[n.parent]).map(n => {
             const a = pos[n.parent], b = pos[n.id], on = pathSet.has(n.id) && pathSet.has(n.parent);
             const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
-            return <path key={n.id} d={`M${a.x},${a.y} Q${mx * 1.05},${my * 0.95} ${b.x},${b.y}`} fill="none" stroke={on ? 'var(--qb-gold-bright)' : 'rgba(165,138,103,.45)'} strokeWidth={on ? 2 : 1.25} opacity={related(n.id) ? 1 : 0.35} />;
+            return <path key={n.id} d={`M${a.x},${a.y} Q${mx * 1.05},${my * 0.95} ${b.x},${b.y}`} fill="none" stroke={on ? 'var(--accent-hero)' : 'color-mix(in srgb,var(--border-strong) 45%,transparent)'} strokeWidth={on ? 2 : 1.25} opacity={related(n.id) ? 1 : 0.35} />;
           })}
         </svg>
         {visible.map(n => {
@@ -128,7 +128,7 @@ export function MindMapCanvas({ nodes = [], selectedId, onSelect, defaultExpande
             <button key={n.id} className={cls} aria-selected={n.id === selectedId} aria-expanded={tree.kids[n.id].length ? expanded.has(n.id) : undefined} style={{ left: p.x, top: p.y, width: 'max-content' }} onClick={() => click(n)}>
               {m && <Icon name={m[0]} size={15} color={m[1]} label={m[2]} />}
               <span style={{ whiteSpace: n.label.length > 24 ? 'normal' : 'nowrap' }}>{n.label}</span>
-              {hidden > 0 && <span style={{ font: '500 11px/1 var(--font-mono)', color: 'var(--qb-gold)', padding: '3px 6px', borderRadius: 6, background: 'rgba(208,179,134,.12)' }}>+{hidden}</span>}
+              {hidden > 0 && <span className="qb-s-7be88f0c">+{hidden}</span>}
             </button>
           );
         })}

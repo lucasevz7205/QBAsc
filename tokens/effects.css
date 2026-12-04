@@ -1,11 +1,12 @@
-:root{
+/* Sombras, bordas e gradientes dependem do tema: valem no escuro aqui e são redefinidos em theme-light.css. */
+:root,[data-qb-theme="dark"],[data-qb-theme="contrast"],.qb-ink{
   /* Shadows — deep navy/obsidian, never grey */
   --shadow-sm:0 1px 2px rgba(8,10,15,.4);
   --shadow-card:0 1px 0 rgba(241,232,213,.04) inset,0 10px 30px -12px rgba(8,10,15,.7);
   --shadow-raised:0 1px 0 rgba(241,232,213,.06) inset,0 18px 48px -16px rgba(8,10,15,.85);
   --shadow-drawer:-24px 0 64px -12px rgba(8,10,15,.8);
   --glow-gold:0 0 0 1px rgba(208,179,134,.55),0 0 24px -4px rgba(242,199,110,.35); /* @kind shadow */
-  --ring-focus:0 0 0 2px var(--qb-navy-deep),0 0 0 4px var(--qb-gold-bright); /* @kind shadow */
+  --ring-focus:0 0 0 2px var(--canvas),0 0 0 4px var(--focus); /* @kind shadow */
 
   /* Borders */
   --border-hairline:1px solid rgba(165,138,103,.38); /* @kind other */
@@ -16,9 +17,12 @@
   --gradient-gold-rule:linear-gradient(90deg,rgba(208,179,134,0) 0%,#D0B386 20%,#D0B386 80%,rgba(208,179,134,0) 100%); /* @kind color */
   --gradient-scene-protect:linear-gradient(90deg,rgba(10,30,52,.96) 0%,rgba(10,30,52,.82) 38%,rgba(10,30,52,.25) 70%,rgba(10,30,52,0) 100%); /* @kind color */
   --gradient-scene-bottom:linear-gradient(180deg,rgba(10,30,52,0) 0%,rgba(10,30,52,.7) 60%,#0A1E34 100%); /* @kind color */
+  --gradient-backdrop-veil:linear-gradient(180deg,rgba(10,30,52,.55) 0%,rgba(10,30,52,.88) 280px,rgba(10,30,52,.94) 100%); /* @kind color */ /* véu sobre a cena de fundo do app */
   --gradient-panel:linear-gradient(180deg,rgba(30,65,102,.55) 0%,rgba(23,54,83,.0) 100%); /* @kind color */
   --gradient-obsidian-vignette:radial-gradient(120% 90% at 50% 40%,#101C2D 0%,#080A0F 70%); /* @kind color */
+}
 
+:root{
   --blur-glass:blur(14px) saturate(120%); /* @kind other */
 
   /* Motion — calm, ceremonial; no bounce */

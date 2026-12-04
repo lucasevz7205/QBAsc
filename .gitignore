@@ -1,0 +1,11 @@
+node_modules/
+.DS_Store
+uploads/
+*.log
+
+# Sync de design (gerado)
+.ds-sync/
+ds-bundle/
+.design-sync/.cache/
+.design-sync/learnings/
+.design-sync/node_modules

@@ -16,12 +16,19 @@
         "patterns": [
           {
             "group": [
+              "components/architect/**",
               "components/brand/**",
               "components/core/**",
+              "components/data/**",
+              "components/edital/**",
+              "components/feedback/**",
               "components/flashcards/**",
               "components/mindmap/**",
               "components/navigation/**",
+              "components/performance/**",
+              "components/planning/**",
               "components/questions/**",
+              "components/simulado/**",
               "components/study/**",
               "components/tutor/**",
               "ui_kits/app/**"
@@ -66,6 +73,22 @@
         "message": "<AnswerActionBar> state must be one of 'idle' | 'ready' | 'loading' | 'answered'."
       },
       {
+        "selector": "JSXOpeningElement[name.name='ArchitectLauncher'] > JSXAttribute > JSXIdentifier[name!=/^(?:open|onOpenChange|contextLabel|onExpand|onQuick|style|key|ref|className|style|children)$/]",
+        "message": "<ArchitectLauncher> doesn't accept that prop. Declared props: open, onOpenChange, contextLabel, onExpand, onQuick, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ArchitectStudio'] > JSXAttribute > JSXIdentifier[name!=/^(?:open|mode|onClose|subjects|context|onContextChange|tool|onToolChange|deck|style|key|ref|className|style|children)$/]",
+        "message": "<ArchitectStudio> doesn't accept that prop. Declared props: open, mode, onClose, subjects, context, onContextChange, tool, onToolChange, deck, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ArchitectStudio'] > JSXAttribute[name.name='mode'] > Literal[value!=/^(?:modal|inline)$/]",
+        "message": "<ArchitectStudio> mode must be one of 'modal' | 'inline'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ArchitectStudio'] > JSXAttribute[name.name='tool'] > Literal[value!=/^(?:socratico|feynman|cornell|cards|pomodoro)$/]",
+        "message": "<ArchitectStudio> tool must be one of 'socratico' | 'feynman' | 'cornell' | 'cards' | 'pomodoro'."
+      },
+      {
         "selector": "JSXOpeningElement[name.name='Badge'] > JSXAttribute > JSXIdentifier[name!=/^(?:tone|icon|children|className|style|key|ref|className|style|children)$/]",
         "message": "<Badge> doesn't accept that prop. Declared props: tone, icon, children, className, style."
       },
@@ -74,16 +97,20 @@
         "message": "<Badge> tone must be one of 'neutral' | 'gold' | 'correct' | 'incorrect' | 'no-evidence' | 'attention' | 'crimson'."
       },
       {
+        "selector": "JSXOpeningElement[name.name='BarChart'] > JSXAttribute > JSXIdentifier[name!=/^(?:data|height|max|format|color|label|style|key|ref|className|style|children)$/]",
+        "message": "<BarChart> doesn't accept that prop. Declared props: data, height, max, format, color, label, style."
+      },
+      {
         "selector": "JSXOpeningElement[name.name='BrandHeaderItem'] > JSXAttribute > JSXIdentifier[name!=/^(?:id|label|icon|key|ref|className|style|children)$/]",
         "message": "<BrandHeaderItem> doesn't accept that prop. Declared props: id, label, icon."
       },
       {
-        "selector": "JSXOpeningElement[name.name='BrandLogo'] > JSXAttribute > JSXIdentifier[name!=/^(?:variant|size|mark|showMotto|align|style|key|ref|className|style|children)$/]",
-        "message": "<BrandLogo> doesn't accept that prop. Declared props: variant, size, mark, showMotto, align, style."
+        "selector": "JSXOpeningElement[name.name='BrandLogo'] > JSXAttribute > JSXIdentifier[name!=/^(?:variant|size|mark|subtitle|showMotto|align|style|key|ref|className|style|children)$/]",
+        "message": "<BrandLogo> doesn't accept that prop. Declared props: variant, size, mark, subtitle, showMotto, align, style."
       },
       {
-        "selector": "JSXOpeningElement[name.name='BrandLogo'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:horizontal|wordmark|vertical|app-icon|mark)$/]",
-        "message": "<BrandLogo> variant must be one of 'horizontal' | 'wordmark' | 'vertical' | 'app-icon' | 'mark'."
+        "selector": "JSXOpeningElement[name.name='BrandLogo'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:horizontal|wordmark|q-full|vertical|app-icon|mark)$/]",
+        "message": "<BrandLogo> variant must be one of 'horizontal' | 'wordmark' | 'q-full' | 'vertical' | 'app-icon' | 'mark'."
       },
       {
         "selector": "JSXOpeningElement[name.name='BrandLogo'] > JSXAttribute[name.name='mark'] > Literal[value!=/^(?:q-sword|sword|mountain|mountain-ribbon)$/]",
@@ -114,8 +141,44 @@
         "message": "<CognitiveAlertBanner> tone must be one of 'fatigue' | 'attention' | 'trap' | 'info'."
       },
       {
+        "selector": "JSXOpeningElement[name.name='CompositionTable'] > JSXAttribute > JSXIdentifier[name!=/^(?:blocks|showAvailability|style|key|ref|className|style|children)$/]",
+        "message": "<CompositionTable> doesn't accept that prop. Declared props: blocks, showAvailability, style."
+      },
+      {
         "selector": "JSXOpeningElement[name.name='ConceptPanel'] > JSXAttribute > JSXIdentifier[name!=/^(?:title|path|mastery|summary|example|connections|sources|onNavigate|onReview|reviewCount|returnTo|onReturn|onClose|style|key|ref|className|style|children)$/]",
         "message": "<ConceptPanel> doesn't accept that prop. Declared props: title, path, mastery, summary, example, connections, sources, onNavigate, onReview, reviewCount, returnTo, onReturn, onClose, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ConfirmDialog'] > JSXAttribute > JSXIdentifier[name!=/^(?:open|title|description|confirmLabel|cancelLabel|tone|onConfirm|onCancel|children|key|ref|className|style|children)$/]",
+        "message": "<ConfirmDialog> doesn't accept that prop. Declared props: open, title, description, confirmLabel, cancelLabel, tone, onConfirm, onCancel, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ConfirmDialog'] > JSXAttribute[name.name='tone'] > Literal[value!=/^(?:default|danger)$/]",
+        "message": "<ConfirmDialog> tone must be one of 'default' | 'danger'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='CornellNotebook'] > JSXAttribute > JSXIdentifier[name!=/^(?:topicLabel|style|key|ref|className|style|children)$/]",
+        "message": "<CornellNotebook> doesn't accept that prop. Declared props: topicLabel, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='CycleConfigurator'] > JSXAttribute > JSXIdentifier[name!=/^(?:hours|onHoursChange|cycle|onCycleChange|available|style|key|ref|className|style|children)$/]",
+        "message": "<CycleConfigurator> doesn't accept that prop. Declared props: hours, onHoursChange, cycle, onCycleChange, available, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='EditalTree'] > JSXAttribute > JSXIdentifier[name!=/^(?:subjects|expanded|onToggle|highlightId|onAction|evokeFirst|groupTitles|style|key|ref|className|style|children)$/]",
+        "message": "<EditalTree> doesn't accept that prop. Declared props: subjects, expanded, onToggle, highlightId, onAction, evokeFirst, groupTitles, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='EmptyState'] > JSXAttribute > JSXIdentifier[name!=/^(?:tone|icon|title|description|action|compact|style|key|ref|className|style|children)$/]",
+        "message": "<EmptyState> doesn't accept that prop. Declared props: tone, icon, title, description, action, compact, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='EmptyState'] > JSXAttribute[name.name='tone'] > Literal[value!=/^(?:empty|small-sample|error|unavailable|pending)$/]",
+        "message": "<EmptyState> tone must be one of 'empty' | 'small-sample' | 'error' | 'unavailable' | 'pending'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ExamTimer'] > JSXAttribute > JSXIdentifier[name!=/^(?:remaining|total|paused|label|style|key|ref|className|style|children)$/]",
+        "message": "<ExamTimer> doesn't accept that prop. Declared props: remaining, total, paused, label, style."
       },
       {
         "selector": "JSXOpeningElement[name.name='FeedbackDrawer'] > JSXAttribute > JSXIdentifier[name!=/^(?:open|mode|onClose|result|answerKey|explanation|legalBasis|trap|concept|onOpenConcept|onFlashcards|style|key|ref|className|style|children)$/]",
@@ -134,8 +197,40 @@
         "message": "<FeedbackDrawer> answerKey must be one of 'C' | 'E'."
       },
       {
+        "selector": "JSXOpeningElement[name.name='FeynmanLab'] > JSXAttribute > JSXIdentifier[name!=/^(?:topicLabel|style|key|ref|className|style|children)$/]",
+        "message": "<FeynmanLab> doesn't accept that prop. Declared props: topicLabel, style."
+      },
+      {
         "selector": "JSXOpeningElement[name.name='Flashcard'] > JSXAttribute > JSXIdentifier[name!=/^(?:front|back|deck|origin|onOpenOrigin|flipped|onFlip|onRate|intervals|demo|height|style|key|ref|className|style|children)$/]",
         "message": "<Flashcard> doesn't accept that prop. Declared props: front, back, deck, origin, onOpenOrigin, flipped, onFlip, onRate, intervals, demo, height, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='GlobalToolbar'] > JSXAttribute > JSXIdentifier[name!=/^(?:sync|onSync|background|onBackground|theme|onTheme|focusMode|onFocusMode|tools|onTool|collapsed|onCollapse|onArchitect|style|key|ref|className|style|children)$/]",
+        "message": "<GlobalToolbar> doesn't accept that prop. Declared props: sync, onSync, background, onBackground, theme, onTheme, focusMode, onFocusMode, tools, onTool, collapsed, onCollapse, onArchitect, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='GlobalToolbar'] > JSXAttribute[name.name='sync'] > Literal[value!=/^(?:ok|syncing|offline)$/]",
+        "message": "<GlobalToolbar> sync must be one of 'ok' | 'syncing' | 'offline'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='GlobalToolbar'] > JSXAttribute[name.name='background'] > Literal[value!=/^(?:dynamic|static)$/]",
+        "message": "<GlobalToolbar> background must be one of 'dynamic' | 'static'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='GlobalToolbar'] > JSXAttribute[name.name='theme'] > Literal[value!=/^(?:dark|contrast)$/]",
+        "message": "<GlobalToolbar> theme must be one of 'dark' | 'contrast'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='EditalTopic'] > JSXAttribute > JSXIdentifier[name!=/^(?:id|num|title|known|status|correct|wrong|blank|key|ref|className|style|children)$/]",
+        "message": "<EditalTopic> doesn't accept that prop. Declared props: id, num, title, known, status, correct, wrong, blank."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='EditalTopic'] > JSXAttribute[name.name='status'] > Literal[value!=/^(?:not-started|studying|reviewing|mastered)$/]",
+        "message": "<EditalTopic> status must be one of 'not-started' | 'studying' | 'reviewing' | 'mastered'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='HeatmapLegend'] > JSXAttribute > JSXIdentifier[name!=/^(?:title|note|style|key|ref|className|style|children)$/]",
+        "message": "<HeatmapLegend> doesn't accept that prop. Declared props: title, note, style."
       },
       {
         "selector": "JSXOpeningElement[name.name='HeroAscension'] > JSXAttribute > JSXIdentifier[name!=/^(?:scene|eyebrow|title|subtitle|children|height|focal|overlay|radius|style|key|ref|className|style|children)$/]",
@@ -170,6 +265,14 @@
         "message": "<IconButton> size must be one of 'sm' | 'md'."
       },
       {
+        "selector": "JSXOpeningElement[name.name='LineChart'] > JSXAttribute > JSXIdentifier[name!=/^(?:data|height|yMax|yTicks|format|minSample|label|color|style|key|ref|className|style|children)$/]",
+        "message": "<LineChart> doesn't accept that prop. Declared props: data, height, yMax, yTicks, format, minSample, label, color, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='MainNavItem'] > JSXAttribute > JSXIdentifier[name!=/^(?:id|label|icon|count|quick|key|ref|className|style|children)$/]",
+        "message": "<MainNavItem> doesn't accept that prop. Declared props: id, label, icon, count, quick."
+      },
+      {
         "selector": "JSXOpeningElement[name.name='MindMapNode'] > JSXAttribute > JSXIdentifier[name!=/^(?:id|label|parent|mastery|key|ref|className|style|children)$/]",
         "message": "<MindMapNode> doesn't accept that prop. Declared props: id, label, parent, mastery."
       },
@@ -178,12 +281,52 @@
         "message": "<MindMapNode> mastery must be one of 'correct' | 'incorrect' | 'no-evidence' | 'progress'."
       },
       {
+        "selector": "JSXOpeningElement[name.name='PageHeader'] > JSXAttribute > JSXIdentifier[name!=/^(?:overline|title|description|actions|children|style|key|ref|className|style|children)$/]",
+        "message": "<PageHeader> doesn't accept that prop. Declared props: overline, title, description, actions, children, style."
+      },
+      {
         "selector": "JSXOpeningElement[name.name='Panel'] > JSXAttribute > JSXIdentifier[name!=/^(?:variant|padding|as|interactive|children|key|ref|className|style|children)$/]",
         "message": "<Panel> doesn't accept that prop. Declared props: variant, padding, as, interactive, children."
       },
       {
         "selector": "JSXOpeningElement[name.name='Panel'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:raised|sunken|glass|ornate)$/]",
         "message": "<Panel> variant must be one of 'raised' | 'sunken' | 'glass' | 'ornate'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='PerformanceMetricCard'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|icon|value|unit|tone|formula|detail|breakdown|comparison|state|stateText|warning|method|action|compact|style|key|ref|className|style|children)$/]",
+        "message": "<PerformanceMetricCard> doesn't accept that prop. Declared props: label, icon, value, unit, tone, formula, detail, breakdown, comparison, state, stateText, warning, method, action, compact, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='PerformanceMetricCard'] > JSXAttribute[name.name='tone'] > Literal[value!=/^(?:neutral|gold|correct|incorrect)$/]",
+        "message": "<PerformanceMetricCard> tone must be one of 'neutral' | 'gold' | 'correct' | 'incorrect'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='PerformanceMetricCard'] > JSXAttribute[name.name='state'] > Literal[value!=/^(?:ok|empty|pending)$/]",
+        "message": "<PerformanceMetricCard> state must be one of 'ok' | 'empty' | 'pending'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='PerformancePeriodSelector'] > JSXAttribute > JSXIdentifier[name!=/^(?:mode|value|min|max|today|presets|onChange|style|key|ref|className|style|children)$/]",
+        "message": "<PerformancePeriodSelector> doesn't accept that prop. Declared props: mode, value, min, max, today, presets, onChange, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='PerformancePeriodSelector'] > JSXAttribute[name.name='mode'] > Literal[value!=/^(?:day|range)$/]",
+        "message": "<PerformancePeriodSelector> mode must be one of 'day' | 'range'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='PerformancePriority'] > JSXAttribute > JSXIdentifier[name!=/^(?:id|kind|tone|title|reason|action|key|ref|className|style|children)$/]",
+        "message": "<PerformancePriority> doesn't accept that prop. Declared props: id, kind, tone, title, reason, action."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='PerformancePriority'] > JSXAttribute[name.name='tone'] > Literal[value!=/^(?:neutral|gold|correct|incorrect|attention|no-evidence)$/]",
+        "message": "<PerformancePriority> tone must be one of 'neutral' | 'gold' | 'correct' | 'incorrect' | 'attention' | 'no-evidence'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='PerformanceTrendPoint'] > JSXAttribute > JSXIdentifier[name!=/^(?:key|label|longLabel|correct|wrong|blank|key|ref|className|style|children)$/]",
+        "message": "<PerformanceTrendPoint> doesn't accept that prop. Declared props: key, label, longLabel, correct, wrong, blank."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='PomodoroAudio'] > JSXAttribute > JSXIdentifier[name!=/^(?:focusMin|breakMin|style|key|ref|className|style|children)$/]",
+        "message": "<PomodoroAudio> doesn't accept that prop. Declared props: focusMin, breakMin, style."
       },
       {
         "selector": "JSXOpeningElement[name.name='ProgressBar'] > JSXAttribute > JSXIdentifier[name!=/^(?:value|label|valueText|tone|size|showValue|style|key|ref|className|style|children)$/]",
@@ -214,12 +357,104 @@
         "message": "<QuestionCard> answerKey must be one of 'C' | 'E'."
       },
       {
+        "selector": "JSXOpeningElement[name.name='QuestionNavigator'] > JSXAttribute > JSXIdentifier[name!=/^(?:items|current|onGo|filter|onFilter|style|key|ref|className|style|children)$/]",
+        "message": "<QuestionNavigator> doesn't accept that prop. Declared props: items, current, onGo, filter, onFilter, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='QuestionNavigator'] > JSXAttribute[name.name='filter'] > Literal[value!=/^(?:all|pending|flagged)$/]",
+        "message": "<QuestionNavigator> filter must be one of 'all' | 'pending' | 'flagged'."
+      },
+      {
         "selector": "JSXOpeningElement[name.name='RadialItem'] > JSXAttribute > JSXIdentifier[name!=/^(?:id|label|icon|meta|key|ref|className|style|children)$/]",
         "message": "<RadialItem> doesn't accept that prop. Declared props: id, label, icon, meta."
       },
       {
+        "selector": "JSXOpeningElement[name.name='ReschedulePreview'] > JSXAttribute > JSXIdentifier[name!=/^(?:action|description|changes|skipped|key|ref|className|style|children)$/]",
+        "message": "<ReschedulePreview> doesn't accept that prop. Declared props: action, description, changes, skipped."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ReschedulePreview'] > JSXAttribute[name.name='action'] > Literal[value!=/^(?:pull|spread|late|relieve|redistribute)$/]",
+        "message": "<ReschedulePreview> action must be one of 'pull' | 'spread' | 'late' | 'relieve' | 'redistribute'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ScannerFlashcards'] > JSXAttribute > JSXIdentifier[name!=/^(?:deck|topicLabel|style|key|ref|className|style|children)$/]",
+        "message": "<ScannerFlashcards> doesn't accept that prop. Declared props: deck, topicLabel, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SearchField'] > JSXAttribute > JSXIdentifier[name!=/^(?:value|onChange|placeholder|label|style|key|ref|className|style|children)$/]",
+        "message": "<SearchField> doesn't accept that prop. Declared props: value, onChange, placeholder, label, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SelectOption'] > JSXAttribute > JSXIdentifier[name!=/^(?:value|label|key|ref|className|style|children)$/]",
+        "message": "<SelectOption> doesn't accept that prop. Declared props: value, label."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SocraticChat'] > JSXAttribute > JSXIdentifier[name!=/^(?:subjects|subjectId|topicId|onContextChange|origin|style|key|ref|className|style|children)$/]",
+        "message": "<SocraticChat> doesn't accept that prop. Declared props: subjects, subjectId, topicId, onContextChange, origin, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='StatCard'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|value|unit|detail|icon|tone|trend|note|warning|onClick|compact|style|key|ref|className|style|children)$/]",
+        "message": "<StatCard> doesn't accept that prop. Declared props: label, value, unit, detail, icon, tone, trend, note, warning, onClick, compact, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='StatCard'] > JSXAttribute[name.name='tone'] > Literal[value!=/^(?:neutral|gold|correct|incorrect)$/]",
+        "message": "<StatCard> tone must be one of 'neutral' | 'gold' | 'correct' | 'incorrect'."
+      },
+      {
         "selector": "JSXOpeningElement[name.name='StudySessionHeader'] > JSXAttribute > JSXIdentifier[name!=/^(?:subject|topic|current|total|unit|elapsed|focusMode|onToggleFocus|onBack|paused|onTogglePause|style|key|ref|className|style|children)$/]",
         "message": "<StudySessionHeader> doesn't accept that prop. Declared props: subject, topic, current, total, unit, elapsed, focusMode, onToggleFocus, onBack, paused, onTogglePause, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='StudyTopicPicker'] > JSXAttribute > JSXIdentifier[name!=/^(?:subjects|value|onSelect|counts|countLabel|recents|favorites|pendingReviews|label|placeholder|emptyTitle|style|key|ref|className|style|children)$/]",
+        "message": "<StudyTopicPicker> doesn't accept that prop. Declared props: subjects, value, onSelect, counts, countLabel, recents, favorites, pendingReviews, label, placeholder, emptyTitle, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='PerformanceNode'] > JSXAttribute > JSXIdentifier[name!=/^(?:id|level|name|code|icon|untitled|correct|wrong|blank|subjectId|topicId|nodeId|actions|children|key|ref|className|style|children)$/]",
+        "message": "<PerformanceNode> doesn't accept that prop. Declared props: id, level, name, code, icon, untitled, correct, wrong, blank, subjectId, topicId, nodeId, actions, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='PerformanceNode'] > JSXAttribute[name.name='level'] > Literal[value!=/^(?:subject|group|topic)$/]",
+        "message": "<PerformanceNode> level must be one of 'subject' | 'group' | 'topic'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SubjectRadial'] > JSXAttribute > JSXIdentifier[name!=/^(?:subjects|summary|size|pageSize|onSelectTopic|onOpenList|layout|style|key|ref|className|style|children)$/]",
+        "message": "<SubjectRadial> doesn't accept that prop. Declared props: subjects, summary, size, pageSize, onSelectTopic, onOpenList, layout, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SubjectRadial'] > JSXAttribute[name.name='layout'] > Literal[value!=/^(?:auto|radial|list)$/]",
+        "message": "<SubjectRadial> layout must be one of 'auto' | 'radial' | 'list'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Tabs'] > JSXAttribute > JSXIdentifier[name!=/^(?:items|value|onChange|variant|label|style|key|ref|className|style|children)$/]",
+        "message": "<Tabs> doesn't accept that prop. Declared props: items, value, onChange, variant, label, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Tabs'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:pill|underline)$/]",
+        "message": "<Tabs> variant must be one of 'pill' | 'underline'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='PlanTask'] > JSXAttribute > JSXIdentifier[name!=/^(?:id|date|subject|subjectId|topicNum|title|type|minutes|status|auto|key|ref|className|style|children)$/]",
+        "message": "<PlanTask> doesn't accept that prop. Declared props: id, date, subject, subjectId, topicNum, title, type, minutes, status, auto."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='PlanTask'] > JSXAttribute[name.name='type'] > Literal[value!=/^(?:estudo|revisao|questoes|flashcards|simulado|discursiva)$/]",
+        "message": "<PlanTask> type must be one of 'estudo' | 'revisao' | 'questoes' | 'flashcards' | 'simulado' | 'discursiva'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='PlanTask'] > JSXAttribute[name.name='status'] > Literal[value!=/^(?:pending|done|late)$/]",
+        "message": "<PlanTask> status must be one of 'pending' | 'done' | 'late'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ToastItem'] > JSXAttribute > JSXIdentifier[name!=/^(?:id|tone|title|message|action|sticky|key|ref|className|style|children)$/]",
+        "message": "<ToastItem> doesn't accept that prop. Declared props: id, tone, title, message, action, sticky."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ToastItem'] > JSXAttribute[name.name='tone'] > Literal[value!=/^(?:success|info|warning|error)$/]",
+        "message": "<ToastItem> tone must be one of 'success' | 'info' | 'warning' | 'error'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='TrainingIntent'] > JSXAttribute > JSXIdentifier[name!=/^(?:subjectId|topicId|action|nodeId|key|ref|className|style|children)$/]",
+        "message": "<TrainingIntent> doesn't accept that prop. Declared props: subjectId, topicId, action, nodeId."
       },
       {
         "selector": "JSXOpeningElement[name.name='TutorMessage'] > JSXAttribute > JSXIdentifier[name!=/^(?:role|text|refs|key|ref|className|style|children)$/]",
@@ -228,6 +463,10 @@
       {
         "selector": "JSXOpeningElement[name.name='TutorMessage'] > JSXAttribute[name.name='role'] > Literal[value!=/^(?:tutor|user)$/]",
         "message": "<TutorMessage> role must be one of 'tutor' | 'user'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='CalendarDay'] > JSXAttribute > JSXIdentifier[name!=/^(?:date|weekday|dayNum|tasks|autoReviews|key|ref|className|style|children)$/]",
+        "message": "<CalendarDay> doesn't accept that prop. Declared props: date, weekday, dayNum, tasks, autoReviews."
       }
     ]
   },
@@ -249,7 +488,16 @@
       "AnswerActionBar": {
         "replaces": []
       },
+      "ArchitectLauncher": {
+        "replaces": []
+      },
+      "ArchitectStudio": {
+        "replaces": []
+      },
       "Badge": {
+        "replaces": []
+      },
+      "BarChart": {
         "replaces": []
       },
       "BrandHeaderItem": {
@@ -264,13 +512,46 @@
       "CognitiveAlertBanner": {
         "replaces": []
       },
+      "CompositionTable": {
+        "replaces": []
+      },
       "ConceptPanel": {
+        "replaces": []
+      },
+      "ConfirmDialog": {
+        "replaces": []
+      },
+      "CornellNotebook": {
+        "replaces": []
+      },
+      "CycleConfigurator": {
+        "replaces": []
+      },
+      "EditalTree": {
+        "replaces": []
+      },
+      "EmptyState": {
+        "replaces": []
+      },
+      "ExamTimer": {
         "replaces": []
       },
       "FeedbackDrawer": {
         "replaces": []
       },
+      "FeynmanLab": {
+        "replaces": []
+      },
       "Flashcard": {
+        "replaces": []
+      },
+      "GlobalToolbar": {
+        "replaces": []
+      },
+      "EditalTopic": {
+        "replaces": []
+      },
+      "HeatmapLegend": {
         "replaces": []
       },
       "HeroAscension": {
@@ -282,10 +563,34 @@
       "IconButton": {
         "replaces": []
       },
+      "LineChart": {
+        "replaces": []
+      },
+      "MainNavItem": {
+        "replaces": []
+      },
       "MindMapNode": {
         "replaces": []
       },
+      "PageHeader": {
+        "replaces": []
+      },
       "Panel": {
+        "replaces": []
+      },
+      "PerformanceMetricCard": {
+        "replaces": []
+      },
+      "PerformancePeriodSelector": {
+        "replaces": []
+      },
+      "PerformancePriority": {
+        "replaces": []
+      },
+      "PerformanceTrendPoint": {
+        "replaces": []
+      },
+      "PomodoroAudio": {
         "replaces": []
       },
       "ProgressBar": {
@@ -294,13 +599,58 @@
       "QuestionCard": {
         "replaces": []
       },
+      "QuestionNavigator": {
+        "replaces": []
+      },
       "RadialItem": {
+        "replaces": []
+      },
+      "ReschedulePreview": {
+        "replaces": []
+      },
+      "ScannerFlashcards": {
+        "replaces": []
+      },
+      "SearchField": {
+        "replaces": []
+      },
+      "SelectOption": {
+        "replaces": []
+      },
+      "SocraticChat": {
+        "replaces": []
+      },
+      "StatCard": {
         "replaces": []
       },
       "StudySessionHeader": {
         "replaces": []
       },
+      "StudyTopicPicker": {
+        "replaces": []
+      },
+      "PerformanceNode": {
+        "replaces": []
+      },
+      "SubjectRadial": {
+        "replaces": []
+      },
+      "Tabs": {
+        "replaces": []
+      },
+      "PlanTask": {
+        "replaces": []
+      },
+      "ToastItem": {
+        "replaces": []
+      },
+      "TrainingIntent": {
+        "replaces": []
+      },
       "TutorMessage": {
+        "replaces": []
+      },
+      "CalendarDay": {
         "replaces": []
       }
     },
@@ -360,6 +710,24 @@
       "--gradient-scene-protect",
       "--header-h",
       "--header-h-compact",
+      "--heat-1-bg",
+      "--heat-1-border",
+      "--heat-1-fg",
+      "--heat-2-bg",
+      "--heat-2-border",
+      "--heat-2-fg",
+      "--heat-3-bg",
+      "--heat-3-border",
+      "--heat-3-fg",
+      "--heat-4-bg",
+      "--heat-4-border",
+      "--heat-4-fg",
+      "--heat-5-bg",
+      "--heat-5-border",
+      "--heat-5-fg",
+      "--heat-none-bg",
+      "--heat-none-border",
+      "--heat-none-fg",
       "--lh-body",
       "--lh-heading",
       "--lh-tight",
@@ -424,6 +792,10 @@
       "--state-no-evidence-bg",
       "--state-progress",
       "--state-progress-track",
+      "--status-mastered",
+      "--status-not-started",
+      "--status-reviewing",
+      "--status-studying",
       "--surface",
       "--surface-deep",
       "--surface-glass",
@@ -450,6 +822,12 @@
       "--type-h3",
       "--type-label",
       "--type-reading",
+      "--viz-1",
+      "--viz-2",
+      "--viz-3",
+      "--viz-4",
+      "--viz-area",
+      "--viz-grid",
       "--z-drawer",
       "--z-header",
       "--z-overlay",
@@ -604,7 +982,35 @@
       "--dur-fast": "other",
       "--dur-base": "other",
       "--dur-slow": "other",
-      "--dur-scene": "other"
+      "--dur-scene": "other",
+      "--heat-1-bg": "color",
+      "--heat-1-fg": "color",
+      "--heat-1-border": "color",
+      "--heat-2-bg": "color",
+      "--heat-2-fg": "color",
+      "--heat-2-border": "color",
+      "--heat-3-bg": "color",
+      "--heat-3-fg": "color",
+      "--heat-3-border": "color",
+      "--heat-4-bg": "color",
+      "--heat-4-fg": "color",
+      "--heat-4-border": "color",
+      "--heat-5-bg": "color",
+      "--heat-5-fg": "color",
+      "--heat-5-border": "color",
+      "--heat-none-bg": "color",
+      "--heat-none-fg": "color",
+      "--heat-none-border": "color",
+      "--status-not-started": "color",
+      "--status-studying": "color",
+      "--status-reviewing": "color",
+      "--status-mastered": "color",
+      "--viz-1": "color",
+      "--viz-2": "color",
+      "--viz-3": "color",
+      "--viz-4": "color",
+      "--viz-grid": "color",
+      "--viz-area": "color"
     },
     "fontFamilies": [
       "Cinzel",

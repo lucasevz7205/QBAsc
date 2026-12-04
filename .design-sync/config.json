@@ -1,0 +1,33 @@
+{
+  "projectId": "50ce44b9-95d8-447e-beb5-c05bf5cf2c2c",
+  "pkg": "quebrando-a-banca-ds",
+  "globalName": "QuebrandoABancaDesignSystem_3e4054",
+  "shape": "package",
+  "buildCmd": "esbuild components/index.js (ver CODE-NOTES.md, seção Build do bundle)",
+  "cssEntry": "./ds.css",
+  "overrides": {
+    "ConfirmDialog": {
+      "cardMode": "single",
+      "viewport": "600x400"
+    },
+    "ToastStack": {
+      "cardMode": "single",
+      "viewport": "600x360"
+    },
+    "ArchitectLauncher": {
+      "cardMode": "single",
+      "viewport": "600x520"
+    },
+    "ArchitectStudio": {
+      "cardMode": "single",
+      "viewport": "1000x820"
+    },
+    "RescheduleActions": {
+      "cardMode": "column"
+    },
+    "StatCard": {
+      "cardMode": "column"
+    }
+  },
+  "readmeHeader": ".design-sync/conventions.md"
+}

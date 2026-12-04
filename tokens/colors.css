@@ -1,5 +1,10 @@
 /* Quebrando a Banca — color tokens.
-   Core six verified in the existing Base44 app CSS. Cinematic extension = visual estimates from the brand art. */
+   Core six verified in the existing Base44 app CSS. Cinematic extension = visual estimates from the brand art.
+
+   Temas: o escuro ("Noite") é o padrão e vale em :root. O claro ("Dia") está em theme-light.css e entra com
+   data-qb-theme="light" em qualquer elemento raiz. A classe .qb-ink devolve os tokens escuros a um trecho
+   dentro do tema claro (cabeçalho de marca, boas-vindas), porque a arte da marca só existe para fundo escuro.
+   Componentes usam só os aliases semânticos; as cores --qb-* ficam para tokens e ilustração. */
 :root{
   /* Core (confirmed) */
   --qb-navy-deep:#0A1E34;
@@ -29,20 +34,29 @@
   --qb-crimson-pressed:#8E2531;
   --qb-gold-hover:#DCC39A;
   --qb-gold-pressed:#BFA073;
+  --qb-navy-top:#0F2640;      /* início do gradiente do cabeçalho (derivado) */
 
   /* Learning states — never decorative red; always pair with icon + text */
   --qb-patina:#7CC4A4;          /* correct · 6.1:1 on navy-raised, 8.2:1 on canvas */
   --qb-ember:#EE8A7C;           /* incorrect · 5.1:1 on navy-raised — fails on navy-hover; keep state text off hover fills */
   --qb-ash:#ABA298;             /* no evidence / not attempted · 4.9:1 on navy-raised */
+}
 
-  /* ---------- Semantic aliases ---------- */
+/* ---------- Semantic aliases · tema escuro ("Noite") ---------- */
+:root,[data-qb-theme="dark"],[data-qb-theme="contrast"],.qb-ink{
+  color-scheme:dark;
+
   --canvas:var(--qb-navy-deep);
   --surface:var(--qb-navy-raised);
   --surface-hover:var(--qb-navy-hover);
+  --surface-pressed:var(--qb-navy-pressed);
+  --surface-task-hover:#132A44;              /* cartão de tarefa sob o cursor */
   --surface-sunken:var(--qb-midnight);
   --surface-deep:var(--qb-obsidian);
   --surface-glass:rgba(10,30,52,.72);
   --surface-paper:var(--qb-ivory);           /* rare light reading surface (flashcard verso, print) */
+  --header-top:var(--qb-navy-top);           /* início do gradiente do cabeçalho */
+  --nav-top:#132F4C;                         /* início do gradiente do menu principal */
 
   --text-primary:var(--qb-ivory);
   --text-secondary:var(--qb-parchment);
@@ -57,12 +71,17 @@
   --border-accent:var(--qb-gold);
   --divider:rgba(165,138,103,.22);
 
-  --accent:var(--qb-gold);
+  --accent:var(--qb-gold);                   /* preenchimento de ação e seleção */
   --accent-hover:var(--qb-gold-hover);
   --accent-pressed:var(--qb-gold-pressed);
   --accent-hero:var(--qb-gold-bright);
+  --accent-line:var(--qb-gold);              /* base das tintas translúcidas de borda e realce */
   --alert:var(--qb-crimson);
   --focus:var(--qb-gold-bright);
+  --info:var(--qb-moonlight);                /* pendência e informação neutra */
+
+  --shadow-ink:var(--qb-obsidian);           /* cor das sombras; nunca cinza */
+  --scrim-ink:var(--qb-obsidian);            /* véu atrás de gavetas e diálogos */
 
   --state-correct:var(--qb-patina);
   --state-correct-bg:rgba(124,196,164,.14);
